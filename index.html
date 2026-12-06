@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="title">Gaimen Kirikae</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f7f5ef;color:#1c2a24;line-height:1.6}
+header{background:linear-gradient(160deg,#0d3b2e,#08271e);color:#fff;padding:30px 20px 26px;text-align:center}
+header .kicker{color:#d4af37;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:700}
+h1{font-family:Georgia,serif;font-size:1.9rem;margin:.4rem 0 .3rem}header p{opacity:.9;margin:0 auto;max-width:34rem}
+.langbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:12px 10px;background:#fff;border-bottom:1px solid #e3ddcb;position:sticky;top:0;z-index:5}
+.langbar button{border:1px solid #0d3b2e;background:#fff;color:#0d3b2e;border-radius:999px;padding:.32rem .7rem;font-size:.85rem;cursor:pointer}
+.langbar button.on{background:#0d3b2e;color:#fff;font-weight:700}
+main{max-width:44rem;margin:0 auto;padding:18px 16px 40px}
+.card{background:#fff;border:1px solid #e3ddcb;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+h2{font-family:Georgia,serif;color:#0d3b2e;font-size:1.25rem;margin:.1rem 0 .6rem}
+.alert{border:2px solid #b3261e;background:#fdf0ef}.alert h2{color:#8c1d18}
+ul{padding-left:1.2rem}li{margin:.35rem 0}.plain{list-style:none;padding-left:.2rem}
+.step{display:flex;gap:12px;margin:.8rem 0}.num{background:#d4af37;color:#08271e;font-weight:800;border-radius:50%;width:30px;height:30px;flex:0 0 30px;display:flex;align-items:center;justify-content:center}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #eee;padding:.45rem .3rem;text-align:left}
+.note{font-size:.9rem;color:#555}footer{background:#08271e;color:#cfd8d2;text-align:center;padding:22px 16px;font-size:.9rem}footer a{color:#d4af37}a{color:#0d6e4f}.big{font-size:1.02rem}
+footer.site-footer { --pine:#123527; --pine-deep:#0c271c; --gold:#c9a24b; --gold-light:#f0dc96; --gold-soft:#cdbd8d; --cream:#efe9d6; --serif:Georgia,"Times New Roman",Times,serif; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
+
+/* ---------- The footer (exactly as it would sit under the live site) ---------- */
+      footer.site-footer {
+        background:linear-gradient(180deg,var(--pine) 0%,var(--pine-deep) 100%);
+        color:var(--cream);
+        border-top:3px solid var(--gold);
+        width:100%;
+      }
+
+.footer-inner {
+        max-width:1120px;
+        margin:0 auto;
+        padding:44px 24px 0;
+      }
+
+.footer-top {
+        text-align:center;
+        padding-bottom:30px;
+        border-bottom:1px solid rgba(201,162,75,.35);
+      }
+
+.footer-emblem {
+        display:block;
+        width:150px;
+        height:auto;
+        margin:0 auto 12px;
+      }
+
+.footer-cols {
+        display:grid;
+        grid-template-columns:1fr;
+        gap:34px;
+        padding:34px 0 30px;
+      }
+
+        .footer-cols {grid-template-columns:1fr 1fr}
+
+        .footer-cols {grid-template-columns:1.15fr .8fr 1fr 1fr 1.5fr 1.15fr}
+
+footer.site-footer a {
+        color:var(--gold-light);
+        text-decoration:none;
+        font-weight:600;
+      }
+
+footer.site-footer a:hover,
+      footer.site-footer a:focus-visible {
+        text-decoration:underline;
+      }
+
+/* ---------- FAQ accordion (inside the FAQ footer block) ---------- */
+      .faq details {
+        border-bottom:1px solid rgba(201,162,75,.25);
+      }
+
+.footer-bottom {
+        border-top:1px solid rgba(201,162,75,.35);
+        padding:18px 0 24px;
+        text-align:center;
+        font-size:.85rem;
+        color:var(--gold-soft);
+      }
+
+.footer-bottom p {margin:0}
+footer.site-footer{margin-top:26px}
+footer.site-footer .footer-bottom{padding-bottom:86px}
+</style><style>
+/* Peakademy standard footer — complete CSS (overrides earlier partial copy) */
+
+      :root{
+        color-scheme: light dark;
+        --page-bg:#eceae4;
+        --page-ink:#3c3a34;
+        --page-ink-soft:#6f6c62;
+        --pine:#123527;
+        --pine-deep:#0c271c;
+        --gold:#c9a24b;
+        --gold-light:#f0dc96;
+        --gold-soft:#cdbd8d;
+        --cream:#efe9d6;
+        --serif:Georgia,"Times New Roman",Times,serif;
+        --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --page-bg:#1d1d1b;
+          --page-ink:#d8d5cc;
+          --page-ink-soft:#9b978c;
+        }
+      }
+      *{box-sizing:border-box}
+      html,body{margin:0;padding:0}
+      body{
+        font-family:var(--sans);
+        background:var(--page-bg);
+        color:var(--page-ink);
+        min-height:100vh;
+        display:flex;
+        flex-direction:column;
+      }
+
+      /* ---------- Sample label (not part of the footer) ---------- */
+      
+      .sample-label h1{
+        font-family:var(--serif);
+        font-size:1.35rem;
+        font-weight:700;
+        margin:0 0 10px;
+      }
+      .sample-label p{
+        margin:0;
+        font-size:.95rem;
+        line-height:1.55;
+        color:var(--page-ink-soft);
+      }
+      .spacer{flex:1}
+
+      /* ---------- The footer (exactly as it would sit under the live site) ---------- */
+      footer.site-footer{
+        background:linear-gradient(180deg,var(--pine) 0%,var(--pine-deep) 100%);
+        color:var(--cream);
+        border-top:3px solid var(--gold);
+        width:100%;
+      }
+      .footer-inner{
+        max-width:1120px;
+        margin:0 auto;
+        padding:44px 24px 0;
+      }
+      .footer-top{
+        text-align:center;
+        padding-bottom:30px;
+        border-bottom:1px solid rgba(201,162,75,.35);
+      }
+      .footer-emblem{
+        display:block;
+        width:150px;
+        height:auto;
+        margin:0 auto 12px;
+      }
+      .f-brand{
+        font-family:var(--serif);
+        font-size:1.6rem;
+        font-weight:700;
+        letter-spacing:.02em;
+        color:var(--gold-light);
+        margin:0;
+      }
+      .f-tagline{
+        margin:6px 0 0;
+        font-size:.9rem;
+        color:var(--gold-soft);
+      }
+      .footer-cols{
+        display:grid;
+        grid-template-columns:1fr;
+        gap:34px;
+        padding:34px 0 30px;
+      }
+      @media (min-width:640px){
+        .footer-cols{grid-template-columns:1fr 1fr}
+      }
+      @media (min-width:1024px){
+        .footer-cols{grid-template-columns:1.15fr .8fr 1fr 1fr 1.5fr 1.15fr}
+      }
+      .f-col h3{
+        font-family:var(--serif);
+        font-size:1.02rem;
+        font-weight:700;
+        color:var(--gold-light);
+        margin:0 0 12px;
+        padding-bottom:8px;
+        border-bottom:1px solid rgba(201,162,75,.35);
+      }
+      .f-col p{
+        margin:0 0 12px;
+        font-size:.9rem;
+        line-height:1.65;
+        color:var(--cream);
+      }
+      .f-col p:last-child{margin-bottom:0}
+      .f-col .note{
+        font-size:.84rem;
+        color:var(--gold-soft);
+      }
+      .f-col ul{
+        list-style:none;
+        margin:0;
+        padding:0;
+      }
+      .f-col li{margin:0}
+      footer.site-footer a{
+        color:var(--gold-light);
+        text-decoration:none;
+        font-weight:600;
+      }
+      footer.site-footer a:hover,
+      footer.site-footer a:focus-visible{
+        text-decoration:underline;
+      }
+      .f-col ul a{
+        display:inline-flex;
+        align-items:center;
+        min-height:40px;
+        padding:4px 0;
+        font-size:.92rem;
+        line-height:1.4;
+      }
+      .f-col p a{
+        display:inline-block;
+        padding:2px 0;
+      }
+      /* ---------- FAQ accordion (inside the FAQ footer block) ---------- */
+      .faq details{
+        border-bottom:1px solid rgba(201,162,75,.25);
+      }
+      .faq details:last-of-type{border-bottom:none}
+      .faq summary{
+        list-style:none;
+        cursor:pointer;
+        display:flex;
+        align-items:flex-start;
+        justify-content:space-between;
+        gap:10px;
+        min-height:40px;
+        padding:9px 0;
+        font-size:.92rem;
+        font-weight:600;
+        line-height:1.4;
+        color:var(--cream);
+      }
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary::after{
+        content:"+";
+        flex:none;
+        font-weight:700;
+        color:var(--gold-light);
+      }
+      .faq details[open ] summary::after{content:"\2013"}
+      .faq summary:hover,
+      .faq summary:focus-visible{
+        color:var(--gold-light);
+      }
+      .faq summary:focus-visible{
+        outline:2px solid var(--gold);
+        outline-offset:2px;
+      }
+      .faq details p{
+        margin:0;
+        padding:0 0 12px;
+      }
+      .footer-bottom{
+        border-top:1px solid rgba(201,162,75,.35);
+        padding:18px 0 24px;
+        text-align:center;
+        font-size:.85rem;
+        color:var(--gold-soft);
+      }
+      .footer-bottom p{margin:0}
+    
+footer.site-footer{margin-top:26px}
+footer.site-footer .footer-bottom{padding-bottom:86px}
+</style>
+</head><body>
+<div class="langbar" id="langbar"></div>
+<header><div class="kicker" data-i18n="kicker"></div><h1 data-i18n="h1"></h1><p data-i18n="hero_sub"></p></header>
+<div class="card" style="text-align:center"><h2>Gaimen Kirikae — Watch First (1 min)</h2>
+<video controls playsinline preload="metadata" style="width:100%;max-width:340px;border-radius:12px;background:#000" poster="data:image/jpeg;base64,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" src="gaimen-intro-video.mp4"></video>
+<p class="note">Watch first, then read the full guide below — available in 12 languages.</p></div>
+<main>
+<div class="card alert"><h2 data-i18n="alert_heading"></h2><p data-i18n="alert_intro"></p><ul><li data-i18n="alert_1"></li><li data-i18n="alert_2"></li><li data-i18n="alert_3"></li></ul><p class="note" data-i18n="alert_source"></p></div>
+<div class="card"><h2 data-i18n="elig_heading"></h2><ul><li data-i18n="elig_1"></li><li data-i18n="elig_2"></li><li data-i18n="elig_3"></li><li data-i18n="elig_4"></li></ul></div>
+<div class="card"><h2 data-i18n="docs_heading"></h2><ul class="plain"><li data-i18n="docs_1"></li><li data-i18n="docs_2"></li><li data-i18n="docs_3"></li><li data-i18n="docs_4"></li><li data-i18n="docs_5"></li><li data-i18n="docs_6"></li><li data-i18n="docs_7"></li><li data-i18n="docs_8"></li></ul><p class="note" data-i18n="docs_note"></p></div>
+<div class="card"><h2 data-i18n="steps_heading"></h2>
+<div class="step"><div class="num">1</div><div data-i18n="step_1"></div></div><div class="step"><div class="num">2</div><div data-i18n="step_2"></div></div><div class="step"><div class="num">3</div><div data-i18n="step_3"></div></div><div class="step"><div class="num">4</div><div data-i18n="step_4"></div></div><div class="step"><div class="num">5</div><div data-i18n="step_5"></div></div></div>
+<div class="card"><h2 data-i18n="exempt_heading"></h2><p data-i18n="exempt_intro"></p><p data-i18n="exempt_list"></p><p class="big"><b data-i18n="philippines_note"></b></p></div>
+<div class="card"><h2 data-i18n="fees_heading"></h2><table><tr><th data-i18n="fees_item"></th><th data-i18n="fees_tokyo"></th></tr>
+<tr><td data-i18n="fees_application"></td><td data-i18n="fees_application_amount"></td></tr>
+<tr><td data-i18n="fees_issuance"></td><td data-i18n="fees_issuance_amount"></td></tr>
+<tr><td data-i18n="fees_translation"></td><td data-i18n="fees_translation_note"></td></tr></table><p class="note" data-i18n="fees_note"></p></div>
+<div class="card"><h2 data-i18n="fail_heading"></h2><ul><li data-i18n="fail_1"></li><li data-i18n="fail_2"></li><li data-i18n="fail_3"></li><li data-i18n="fail_4"></li><li data-i18n="fail_5"></li><li data-i18n="fail_6"></li></ul></div>
+<div class="card"><h2 data-i18n="sources_heading"></h2><ul>
+<li><a href="https://www.npa.go.jp/english/bureau/traffic/r8_english.pdf.pdf" data-i18n="source_1"></a></li>
+<li><a href="https://english.jaf.or.jp/driving-in-japan/drive-in-japan/switch-to-japanese-license" data-i18n="source_2"></a></li>
+<li><a href="https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/kokugai05.files/hitsuyou_e2.pdf" data-i18n="source_3"></a></li></ul>
+<p class="note" data-i18n="checked_note"></p></div>
+</main>
+<footer><span data-i18n="footer"></span> · <a href="https://peakademy.com">peakademy.com</a></footer>
+<script>
+const T={
+ "ja": {
+  "alert_1": "住民票（じゅうみんひょう）が必ず必要になりました。観光客や短期滞在者は、免許の切り替えができなくなりました。",
+  "alert_2": "知識確認: 50問の問題で、45問正解（90%）が必要です — 以前は10問で、合格は7問でした。",
+  "alert_3": "技能確認（運転のテスト）は以前より厳しくなりました。",
+  "alert_heading": "⚠ 大きな変更 — 2025年10月1日",
+  "alert_intro": "ルールが厳しくなりました。まずここを読んでください:",
+  "alert_source": "出典: 警察庁（National Police Agency）と警視庁による、2025年10月のルール変更についての案内。",
+  "checked_note": "このガイドは2026年12月3日に上記の出典と照らして確認しました。ルールは変わることがあります — 最終的な判断は、あなたの都道府県の免許センターです。",
+  "docs_1": "☐ 外国の運転免許証（原本）",
+  "docs_2": "☐ 免許証の日本語翻訳 — 指定された機関だけです: JAF、あなたの国の大使館・領事館、またはその他の指定機関（フィリピンの免許証については、ZIPLUSも東京のリストで指定されています）",
+  "docs_3": "☐ 発行した国への滞在がわかるパスポート — 古いパスポートも持って行ってください",
+  "docs_4": "☐ 住民票の写し。外国人住民の項目が書かれているもの: 国籍、在留資格、在留期間、在留カード番号 — 市役所で、それらの項目が書かれたものを頼んでください",
+  "docs_5": "☐ 在留カード（またはマイナンバーカード / センターで見せるその他の身分証明書）",
+  "docs_6": "☐ 写真1枚: 3.0 × 2.4 cm、6か月以内に撮ったもの、帽子なし、背景なし",
+  "docs_7": "☐ 手数料（下を見てください — 都道府県によって違います）",
+  "docs_8": "☐ 免許証に初めて取得した日が書かれていない場合: 発行機関の運転記録",
+  "docs_heading": "2. 書類チェックリスト",
+  "docs_note": "原本を持って行ってください。国によっては、センターが追加の書類を求めることがあります — 行く前に、あなたの都道府県のリストを確認してください。",
+  "elig_1": "外国の免許証が有効であること（期限が切れていないこと）。",
+  "elig_2": "その免許証を取得した後、発行した国に合計3か月以上滞在したこと。パスポートの出入国スタンプで証明します。自動化ゲートを使った場合は、出入国記録で証明します。",
+  "elig_3": "日本に住んでいること。そして、住民票に書かれた住所の都道府県の免許センターで、本人が申し込むこと。ほかの人が代わりに申し込むことはできません。",
+  "elig_4": "国際運転免許証（IDP）だけでは切り替えできません — 免許証そのものが必要です。",
+  "elig_heading": "1. 申し込めますか? まず確認してください",
+  "exempt_heading": "4. 両方のテストが免除される国",
+  "exempt_intro": "次の29の国と地域の免許証は、知識確認と技能確認が免除されます（書類の確認と適性試験は必要です）:",
+  "exempt_list": "アイスランド, アイルランド, イギリス, イタリア, オーストラリア, オーストリア, オランダ, カナダ, 韓国, ギリシャ, スイス, スウェーデン, スペイン, スロベニア, チェコ共和国, デンマーク, ドイツ, ニュージーランド, ノルウェー, ハンガリー, フィンランド, フランス, ベルギー, ポーランド, ポルトガル, モナコ, ルクセンブルク, 台湾, アメリカ — コロラド州、ハワイ州、メリーランド州、オハイオ州、オレゴン州、バージニア州、ワシントン州のみ",
+  "fail_1": "3か月を証明できない — パスポートのスタンプがなく（自動化ゲート）、出入国記録もない。早めに記録を用意してください。",
+  "fail_2": "住民票に必要な項目がない — 市役所で、国籍、在留資格、在留期間、在留カード番号が入ったものを頼んでください。",
+  "fail_3": "間違った翻訳 — 自分で作った翻訳や、認定されていない翻訳は認められません。",
+  "fail_4": "技能確認の前に免許証の期限が切れる — 確認は数週間後や数か月後になることがあります。期限が近い場合は、先に更新してください。",
+  "fail_5": "45/50への準備不足 — 新しい知識確認は、日本の新しい免許証と同じレベルです。標識だけでなく、ルールを勉強してください。",
+  "fail_6": "自分の国の運転の習慣 — 技能確認では、日本式の安全確認、踏切と横断歩道での停止、コースの手順が見られます。日本のやり方で練習してください。",
+  "fail_heading": "6. よくある失敗ポイント",
+  "fees_application": "申請手数料",
+  "fees_application_amount": "¥2,500",
+  "fees_heading": "5. 手数料 — 東京の例",
+  "fees_issuance": "免許証交付手数料",
+  "fees_issuance_amount": "¥2,350",
+  "fees_item": "項目",
+  "fees_note": "手数料と詳細は都道府県によって違います。金額、予約方法、受付時間を、必ずあなたの都道府県の免許センターで確認してください。",
+  "fees_tokyo": "東京（普通自動車）",
+  "fees_translation": "翻訳（JAF / その他）",
+  "fees_translation_note": "別料金 — 申し込む前に現在の料金を確認してください",
+  "footer": "Japan Drive Sensei · Peakademyの一部 — 日本で学ぶ",
+  "h1": "外免切替 Gaimen Kirikae",
+  "hero_sub": "外国の運転免許証を日本の免許証に切り替える方法を、やさしい言葉で順番に説明します。",
+  "kicker": "Japan Drive Sensei · Peakademy",
+  "philippines_note": "フィリピンはこのリストに入っていません。フィリピンの免許証を持っている人は、知識確認と技能確認の両方を受けます。準備してください — Drive Senseiの練習テストが知識の勉強に役立ちます。",
+  "source_1": "警察庁（National Police Agency） — 外国の運転免許証を持っている方へ（PDF）",
+  "source_2": "JAF — 日本の免許証への切り替え",
+  "source_3": "警視庁 — 必要な書類（PDF）",
+  "sources_heading": "出典 — 公式ページを確認してください",
+  "step_1": "申請と書類の確認 — 職員が免許証、翻訳、住民票を確認し、パスポートから発行した国にいた日数を数えます。",
+  "step_2": "適性試験 — 主に視力です。東京の普通自動車の場合: 両眼で0.7以上、片眼でそれぞれ0.3以上（眼鏡・コンタクトレンズ可）。",
+  "step_3": "知識確認 — あなたの国が免除でない場合: 50問で、合格は45問です。東京では20言語で受けられます。英語とタガログ語も含まれます。",
+  "step_4": "技能確認（運転） — 免除でない場合: センターのコースで運転します。通常は別の日に予約します。その日も外国の免許証が有効でなければなりません。",
+  "step_5": "免許証の交付 — 交付手数料を払い、日本の免許証を受け取ります。",
+  "steps_heading": "3. 免許センターで何が起きますか",
+  "title": "外免切替 — 外国の免許証を日本の免許証に切り替える | Japan Drive Sensei"
+ },
+ "pt": {
+  "alert_1": "O comprovante de residência (juminhyo) agora é obrigatório. Turistas e visitantes de curto prazo não podem mais converter a carteira.",
+  "alert_2": "Verificação de conhecimentos: 50 perguntas, você precisa acertar 45 (90%) — antes eram 10 perguntas, com 7 para passar.",
+  "alert_3": "A verificação de direção ficou mais rigorosa do que antes.",
+  "alert_heading": "⚠ Grande mudança — 1 de outubro de 2025",
+  "alert_intro": "As regras ficaram mais rigorosas. Leia isto primeiro:",
+  "alert_source": "Fonte: orientações da Agência Nacional de Polícia (National Police Agency) e da Polícia Metropolitana de Tóquio sobre a mudança das regras de outubro de 2025.",
+  "checked_note": "Guia conferido em 3 de dezembro de 2026 com as fontes acima. As regras podem mudar — a palavra final é do centro de habilitação da sua província (prefeitura).",
+  "docs_1": "☐ Carteira de motorista estrangeira (original)",
+  "docs_2": "☐ Tradução para japonês da sua carteira — somente de uma fonte designada: JAF, a embaixada/consulado do seu país, ou outra organização designada (para carteiras das Filipinas, a ZIPLUS também é designada na lista de Tóquio)",
+  "docs_3": "☐ Passaporte(s) que mostrem suas estadias no país emissor — leve também os passaportes antigos",
+  "docs_4": "☐ Cópia do comprovante de residência (juminhyo) mostrando os itens de residente estrangeiro: nacionalidade, status de residência, período de permanência e número do cartão de residência — peça na prefeitura com esses itens incluídos",
+  "docs_5": "☐ Cartão de residência (ou cartão My Number / outro documento de identidade mostrado no centro)",
+  "docs_6": "☐ Uma foto: 3.0 × 2.4 cm, tirada nos últimos 6 meses, sem chapéu, sem fundo",
+  "docs_7": "☐ Taxas (veja abaixo — elas variam por província/prefeitura)",
+  "docs_8": "☐ Se a sua carteira não mostrar a data em que você a obteve pela primeira vez: um registro de direção da autoridade emissora",
+  "docs_heading": "2. Lista de documentos",
+  "docs_note": "Leve os originais. Os centros podem pedir documentos extras dependendo do seu país — verifique a lista da sua província/prefeitura antes de ir.",
+  "elig_1": "Sua carteira estrangeira é válida (não está vencida).",
+  "elig_2": "Depois de obter essa carteira, você permaneceu no país que a emitiu por 3 meses ou mais no total. Você prova isso com os carimbos de entrada/saída do passaporte, ou com registros de entrada/saída se usou um portão automático.",
+  "elig_3": "Você mora no Japão e faz o pedido pessoalmente no centro de habilitação da província/prefeitura que consta no seu comprovante de residência. Ninguém pode fazer o pedido por você.",
+  "elig_4": "A Permissão Internacional para Dirigir (IDP) sozinha não pode ser convertida — você precisa da carteira em si.",
+  "elig_heading": "1. Você pode fazer o pedido? Verifique primeiro",
+  "exempt_heading": "4. Países que não fazem os dois testes",
+  "exempt_intro": "Carteiras destes 29 países e regiões não fazem a verificação de conhecimentos nem a de direção (a verificação de documentos e o teste de aptidão ainda se aplicam):",
+  "exempt_list": "Islândia, Irlanda, Reino Unido, Itália, Austrália, Áustria, Países Baixos, Canadá, Coreia do Sul, Grécia, Suíça, Suécia, Espanha, Eslovênia, República Tcheca, Dinamarca, Alemanha, Nova Zelândia, Noruega, Hungria, Finlândia, França, Bélgica, Polônia, Portugal, Mônaco, Luxemburgo, Taiwan, EUA — somente Colorado, Havaí, Maryland, Ohio, Oregon, Virgínia e Washington",
+  "fail_1": "Não conseguir provar os 3 meses — sem carimbos no passaporte (portões automáticos) e sem registros de entrada/saída. Obtenha os registros com antecedência.",
+  "fail_2": "Juminhyo sem os itens exigidos — peça na prefeitura para incluir nacionalidade, status de residência, período de permanência e número do cartão de residência.",
+  "fail_3": "Tradução errada — uma tradução feita por você mesmo ou sem certificação não é aceita.",
+  "fail_4": "A carteira vence antes da verificação de direção — a verificação pode ser marcada para semanas ou meses depois; renove antes se o vencimento estiver perto.",
+  "fail_5": "Preparação insuficiente para 45/50 — a nova verificação de conhecimentos tem o mesmo padrão de uma carteira japonesa nova. Estude as regras, não só as placas.",
+  "fail_6": "Hábitos de direção do seu país — a verificação de direção avalia as checagens de segurança no estilo japonês, paradas em cruzamentos ferroviários e faixas de pedestres, e o procedimento no percurso. Pratique do jeito japonês.",
+  "fail_heading": "6. Pontos comuns de reprovação",
+  "fees_application": "Taxa de solicitação",
+  "fees_application_amount": "¥2,500",
+  "fees_heading": "5. Taxas — exemplo de Tóquio",
+  "fees_issuance": "Taxa de emissão da carteira",
+  "fees_issuance_amount": "¥2,350",
+  "fees_item": "Item",
+  "fees_note": "Taxas e detalhes variam por província/prefeitura. Confirme sempre o valor, a forma de reserva e os horários com o centro de habilitação da sua própria província/prefeitura.",
+  "fees_tokyo": "Tóquio (carro comum)",
+  "fees_translation": "Tradução (JAF / outra)",
+  "fees_translation_note": "Separado — verifique o preço atual antes de fazer o pedido",
+  "footer": "Japan Drive Sensei · Parte da Peakademy — Aprendendo no Japão",
+  "h1": "Gaimen Kirikae 外免切替",
+  "hero_sub": "Como converter uma carteira de motorista estrangeira para uma carteira japonesa — passo a passo, em linguagem simples.",
+  "kicker": "Japan Drive Sensei · Peakademy",
+  "philippines_note": "As Filipinas NÃO estão nesta lista. Quem tem carteira das Filipinas faz a verificação de conhecimentos e a verificação de direção. Prepare-se — os testes de prática do Drive Sensei podem ajudar na parte de conhecimentos.",
+  "source_1": "Agência Nacional de Polícia (National Police Agency) — Para portadores de carteiras de motorista estrangeiras (PDF)",
+  "source_2": "JAF — Conversão para uma carteira japonesa",
+  "source_3": "Polícia Metropolitana de Tóquio — Documentos necessários (PDF)",
+  "sources_heading": "Fontes — verifique as páginas oficiais",
+  "step_1": "Solicitação e verificação de documentos — a equipe verifica sua carteira, a tradução e o juminhyo, e conta seus dias no país emissor a partir do seu passaporte.",
+  "step_2": "Teste de aptidão — principalmente a visão. Para um carro comum em Tóquio: 0.7 ou melhor com os dois olhos, 0.3 ou melhor em cada olho (óculos/lentes de contato são permitidos).",
+  "step_3": "Verificação de conhecimentos — se o seu país não for isento: 50 perguntas, 45 para passar. Tóquio oferece em 20 idiomas, incluindo inglês e tagalo.",
+  "step_4": "Verificação de direção — se não for isento: uma direção no percurso do centro, geralmente marcada para outro dia. Sua carteira estrangeira ainda deve estar válida nesse dia.",
+  "step_5": "Carteira emitida — pague a taxa de emissão e receba sua carteira japonesa.",
+  "steps_heading": "3. O que acontece no centro de habilitação",
+  "title": "Gaimen Kirikae — Converta sua carteira estrangeira | Japan Drive Sensei"
+ },
+ "tl": {
+  "alert_1": "Kailangan na ngayon ang residence record (juminhyo). Hindi na maaaring mag-convert ng lisensya ang mga turista at mga panandaliang bisita.",
+  "alert_2": "Knowledge check: 50 tanong, kailangan mong makakuha ng 45 tama (90%) — dati ito ay 10 tanong, at 7 ang kailangan para pumasa.",
+  "alert_3": "Mas mahigpit na ang driving check kaysa dati.",
+  "alert_heading": "⚠ Malaking pagbabago — 1 Oktubre 2025",
+  "alert_intro": "Mas naging mahigpit ang mga patakaran. Basahin muna ito:",
+  "alert_source": "Pinagmulan: gabay ng National Police Agency (NPA) at Tokyo Metropolitan Police tungkol sa pagbabago ng patakaran noong Oktubre 2025.",
+  "checked_note": "Sinuri ang gabay na ito noong 3 Disyembre 2026 laban sa mga pinagmulan sa itaas. Maaaring magbago ang mga patakaran — ang licence centre ng inyong prefecture ang may huling salita.",
+  "docs_1": "☐ Lisensya sa pagmamaneho mula sa ibang bansa (orihinal)",
+  "docs_2": "☐ Japanese translation ng inyong lisensya — mula lamang sa itinalagang pinagmulan: JAF, embahada/konsulado ng inyong bansa, o ibang itinalagang organisasyon (para sa mga lisensya ng Pilipinas, itinalaga rin ang ZIPLUS sa listahan ng Tokyo)",
+  "docs_3": "☐ (Mga) pasaporte na nagpapakita ng inyong pananatili sa bansang nag-isyu — dalhin din ang mga lumang pasaporte",
+  "docs_4": "☐ Kopya ng residence record (juminhyo) na nagpapakita ng mga item para sa dayuhang residente: nasyonalidad, status of residence, panahon ng pananatili, at residence card number — hilingin ito sa city hall na nakalagay ang mga item na iyon",
+  "docs_5": "☐ Residence card (o My Number card / ibang ID na ipapakita sa centre)",
+  "docs_6": "☐ Isang larawan: 3.0 × 2.4 cm, kinuha sa loob ng nakaraang 6 months, walang sombrero, walang background",
+  "docs_7": "☐ Mga bayarin (tingnan sa ibaba — nag-iiba ito bawat prefecture)",
+  "docs_8": "☐ Kung hindi ipinapakita ng inyong lisensya ang petsa kung kailan ninyo ito unang nakuha: isang driving record mula sa awtoridad na nag-isyu",
+  "docs_heading": "2. Checklist ng mga dokumento",
+  "docs_note": "Dalhin ang mga orihinal. Maaaring humingi ang mga centre ng karagdagang dokumento depende sa inyong bansa — tingnan ang listahan ng inyong prefecture bago kayo pumunta.",
+  "elig_1": "Ang inyong lisensya mula sa ibang bansa ay valid (hindi pa expired).",
+  "elig_2": "Matapos ninyong makuha ang lisensyang iyon, nanatili kayo sa bansang nag-isyu nito ng 3 months o higit pa sa kabuuan. Pinatutunayan ninyo ito gamit ang mga entry/exit stamp sa pasaporte, o mga entry/exit record kung gumamit kayo ng automated gate.",
+  "elig_3": "Nakatira kayo sa Japan at personal kayong mag-a-apply sa licence centre ng prefecture na nasa inyong residence record. Walang sinuman ang maaaring mag-apply para sa inyo.",
+  "elig_4": "Ang International Driving Permit (IDP) lamang ay hindi maaaring i-convert — kailangan ninyo ang mismong lisensya.",
+  "elig_heading": "1. Maaari ba kayong mag-apply? Tingnan muna",
+  "exempt_heading": "4. Mga bansang hindi na kukuha ng dalawang test",
+  "exempt_intro": "Ang mga lisensya mula sa 29 countries and regions na ito ay hindi na kukuha ng knowledge check at driving check (kailangan pa rin ang document check at aptitude test):",
+  "exempt_list": "Iceland, Ireland, United Kingdom, Italy, Australia, Austria, Netherlands, Canada, South Korea, Greece, Switzerland, Sweden, Spain, Slovenia, Czech Republic, Denmark, Germany, New Zealand, Norway, Hungary, Finland, France, Belgium, Poland, Portugal, Monaco, Luxembourg, Taiwan, USA — Colorado, Hawaii, Maryland, Ohio, Oregon, Virginia at Washington lamang",
+  "fail_1": "Hindi mapatunayan ang 3 months — walang mga stamp sa pasaporte (automated gates) at walang mga entry/exit record. Kunin nang maaga ang mga record.",
+  "fail_2": "Kulang ang mga kailangang item sa juminhyo — hilingin sa city hall na isama ang nasyonalidad, status of residence, panahon ng pananatili, at residence card number.",
+  "fail_3": "Maling translation — hindi tinatanggap ang sariling gawa o hindi sertipikadong translation.",
+  "fail_4": "Mag-e-expire ang lisensya bago ang driving check — maaaring mai-book ang check makalipas ang mga linggo o buwan; mag-renew muna kung malapit na ang expiry.",
+  "fail_5": "Kulang ang paghahanda para sa 45/50 — ang bagong knowledge check ay kapareho ng pamantayan ng bagong Japanese licence. Aralin ang mga patakaran, hindi lamang ang mga sign.",
+  "fail_6": "Mga gawi sa pagmamaneho mula sa sariling bansa — tinitingnan sa driving check ang mga safety check na istilong Hapon, paghinto sa mga railroad crossing at pedestrian crossing, at ang proseso sa course. Magsanay sa paraang Hapon.",
+  "fail_heading": "6. Mga karaniwang dahilan ng pagkabigo",
+  "fees_application": "Application fee",
+  "fees_application_amount": "¥2,500",
+  "fees_heading": "5. Mga bayarin — halimbawa ng Tokyo",
+  "fees_issuance": "Licence issuance fee",
+  "fees_issuance_amount": "¥2,350",
+  "fees_item": "Item",
+  "fees_note": "Nag-iiba ang mga bayarin at detalye bawat prefecture. Palaging kumpirmahin ang halaga, paraan ng pag-book, at mga oras ng pagbubukas sa licence centre ng inyong sariling prefecture.",
+  "fees_tokyo": "Tokyo (ordinary car)",
+  "fees_translation": "Translation (JAF / iba pa)",
+  "fees_translation_note": "Hiwalay — tingnan ang kasalukuyang presyo bago kayo mag-apply",
+  "footer": "Japan Drive Sensei · Bahagi ng Peakademy — Pag-aaral sa Japan",
+  "h1": "Gaimen Kirikae 外免切替",
+  "hero_sub": "Paano i-convert ang lisensya sa pagmamaneho mula sa ibang bansa patungo sa Japanese licence — hakbang-hakbang, sa simpleng salita.",
+  "kicker": "Japan Drive Sensei · Peakademy",
+  "philippines_note": "Ang Pilipinas ay HINDI kasama sa listahang ito. Ang mga may lisensya ng Pilipinas ay kukuha ng knowledge check at driving check. Maghanda po — makakatulong ang mga practice test ng Drive Sensei sa bahagi ng knowledge.",
+  "source_1": "National Police Agency — Para sa mga may lisensya sa pagmamaneho mula sa ibang bansa (PDF)",
+  "source_2": "JAF — Paglilipat patungo sa Japanese License",
+  "source_3": "Tokyo Metropolitan Police — Mga kailangang dokumento (PDF)",
+  "sources_heading": "Mga pinagmulan — tingnan ang mga opisyal na page",
+  "step_1": "Application at document check — titingnan ng staff ang inyong lisensya, translation, at juminhyo, at bibilangin ang inyong mga araw sa bansang nag-isyu mula sa inyong pasaporte.",
+  "step_2": "Aptitude test — pangunahin ang paningin. Para sa ordinary car sa Tokyo: 0.7 o mas mataas gamit ang dalawang mata, 0.3 o mas mataas sa bawat mata (pinapayagan ang salamin/contact lens).",
+  "step_3": "Knowledge check — kung hindi exempt ang inyong bansa: 50 tanong, 45 ang kailangan para pumasa. Inaalok ito ng Tokyo sa 20 wika, kabilang ang English at Tagalog.",
+  "step_4": "Driving check — kung hindi exempt: magmamaneho sa course ng centre, karaniwang naka-book sa ibang araw. Dapat valid pa rin ang inyong lisensya mula sa ibang bansa sa araw na iyon.",
+  "step_5": "Inilabas ang lisensya — bayaran ang issuance fee at tanggapin ang inyong Japanese licence.",
+  "steps_heading": "3. Ano ang nangyayari sa licence centre",
+  "title": "Gaimen Kirikae — I-convert ang inyong lisensya mula sa ibang bansa | Japan Drive Sensei"
+ },
+ "zh-cn": {
+  "alert_1": "现在必须提交住民票（juminhyo）。游客和短期停留者不能再转换驾照。",
+  "alert_2": "知识确认：50道题，需要答对45道（90%）——以前是10道题，答对7道即可通过。",
+  "alert_3": "驾驶确认比以前更严格。",
+  "alert_heading": "⚠ 重大变化 — 2025年10月1日",
+  "alert_intro": "规则变得更严格了。请先阅读这一部分：",
+  "alert_source": "来源：警察厅（NPA）和警视厅关于2025年10月规则变更的指南。",
+  "checked_note": "本指南于2026年12月3日根据上述来源核对。规则可能会变化——以你所在都道府县驾照中心的说明为准。这是供审核的样本，尚未上线。",
+  "docs_1": "☐ 外国驾驶执照（原件）",
+  "docs_2": "☐ 驾照的日语翻译件——只能由指定机构出具：JAF、你国家的大使馆/领事馆，或其他指定机构（对于菲律宾驾照，ZIPLUS也在东京的指定名单中）",
+  "docs_3": "☐ 显示你在发照国家停留情况的护照——旧护照也要带上",
+  "docs_4": "☐ 住民票（juminhyo）副本，上面要显示外国居民的事项：国籍、在留资格、在留期间和在留卡号码——向市役所申请时要说明需要显示这些事项",
+  "docs_5": "☐ 在留卡（或个人编号卡 / 在中心出示的其他身份证件）",
+  "docs_6": "☐ 一张照片：3.0 × 2.4 cm，最近6个月内拍摄，不戴帽子，无背景",
+  "docs_7": "☐ 费用（见下文——各都道府县不同）",
+  "docs_8": "☐ 如果你的驾照上没有显示你最初取得驾照的日期：由发照机构出具的驾驶记录",
+  "docs_note": "请携带原件。根据你的国家不同，中心可能会要求额外的文件——去之前请先查看你所在都道府县的清单。",
+  "elig_1": "你的外国驾照在有效期内（没有过期）。",
+  "elig_2": "在你取得该驾照之后，你在发照国家停留的时间合计达到3个月或以上。你可以用护照上的出入境印章来证明；如果使用了自助通道，则用出入境记录来证明。",
+  "elig_3": "你居住在日本，并亲自到你住民票所在都道府县的驾照中心申请。任何人都不能代你申请。",
+  "elig_4": "仅凭国际驾驶许可证（IDP）不能转换——你需要驾照本身。",
+  "exempt_intro": "以下29个国家和地区的驾照可以免除知识确认和驾驶确认（文件审查和适应性考试仍然需要）：",
+  "exempt_list": "冰岛、爱尔兰、英国、意大利、澳大利亚、奥地利、荷兰、加拿大、韩国、希腊、瑞士、瑞典、西班牙、斯洛文尼亚、捷克共和国、丹麦、德国、新西兰、挪威、匈牙利、芬兰、法国、比利时、波兰、葡萄牙、摩纳哥、卢森堡、台湾、美国——仅限科罗拉多州、夏威夷州、马里兰州、俄亥俄州、俄勒冈州、弗吉尼亚州和华盛顿州",
+  "fail_1": "无法证明3个月——护照上没有印章（自助通道），也没有出入境记录。请尽早取得记录。",
+  "fail_2": "住民票缺少所需事项——请市役所把国籍、在留资格、在留期间和在留卡号码都写上。",
+  "fail_3": "翻译件不对——自己翻译的或未经认证的翻译件不被接受。",
+  "fail_4": "驾照在驾驶确认前过期——驾驶确认可能要预约到几周或几个月后；如果快过期了，请先更新驾照。",
+  "fail_5": "对45/50准备不足——新的知识确认与新取得日本驾照的标准相同。要学习规则，而不只是标志。",
+  "fail_6": "家乡的驾驶习惯——驾驶确认会按日本方式评分：安全确认、在铁路道口和人行横道停车、考场流程。请按日本的方式练习。",
+  "fees_application": "申请费",
+  "fees_application_amount": "¥2,500",
+  "fees_issuance": "驾照发行费",
+  "fees_issuance_amount": "¥2,350",
+  "fees_translation": "翻译费（JAF / 其他）",
+  "fees_translation_note": "另外收费——申请前请确认当前价格",
+  "fees_item": "项目",
+  "fees_note": "费用和细节因都道府县而异。请务必向你自己所在都道府县的驾照中心确认金额、预约方式和办公时间。",
+  "fees_tokyo": "东京（普通汽车）",
+  "footer": "Japan Drive Sensei · Peakademy的一部分 — 在日本学习",
+  "kicker": "Japan Drive Sensei · Peakademy",
+  "title": "外免切替 — 将外国驾驶执照转换为日本驾照 | Japan Drive Sensei",
+  "philippines_note": "菲律宾不在这个名单上。菲律宾驾照持有人需要参加知识确认和驾驶确认两项考试。请提前准备——Drive Sensei的练习题可以帮助你准备知识部分。",
+  "elig_heading": "1. 你可以申请吗？先确认",
+  "docs_heading": "2. 文件清单",
+  "steps_heading": "3. 在驾照中心会经历什么",
+  "exempt_heading": "4. 可以免除两项考试的国家",
+  "fees_heading": "5. 费用 — 东京示例",
+  "fail_heading": "6. 常见的失败原因",
+  "source_1": "警察厅 — 致外国驾照持有人（PDF）",
+  "source_2": "JAF — 转换日本驾照",
+  "source_3": "警视厅 — 所需文件（PDF）",
+  "sources_heading": "来源 — 请查看官方页面",
+  "step_1": "申请和文件审查——工作人员会检查你的驾照、翻译件、住民票，并根据你的护照计算你在发照国家停留的天数。",
+  "step_2": "适应性考试——主要是视力。对于东京的普通汽车驾照：双眼0.7或以上，每只眼睛0.3或以上（可以戴眼镜/隐形眼镜）。",
+  "step_3": "知识确认——如果你的国家不在免考名单内：50道题，答对45道通过。东京提供20种语言的考试，包括英语和他加禄语。",
+  "step_4": "驾驶确认——如果不在免考名单内：在中心的考场内驾驶，通常需要另外预约一天。考试当天你的外国驾照必须仍在有效期内。",
+  "step_5": "领取驾照——支付发行费用，领取你的日本驾照。",
+  "hero_sub": "如何将外国驾驶执照转换为日本驾驶执照——一步一步，用简单易懂的语言说明。",
+  "h1": "Gaimen Kirikae 外免切替"
+ },
+ "vi": {
+  "alert_1": "Hiện nay bắt buộc phải nộp bản sao giấy chứng nhận cư trú (juminhyo). Khách du lịch và người lưu trú ngắn hạn không còn được đổi bằng lái nữa.",
+  "alert_2": "Kiểm tra kiến thức: 50 câu hỏi, cần trả lời đúng 45 câu (90%) — trước đây là 10 câu hỏi, đúng 7 câu là đạt.",
+  "alert_3": "Phần kiểm tra lái xe đã khắt khe hơn trước.",
+  "alert_heading": "⚠ Thay đổi lớn — ngày 1 tháng 10 năm 2025",
+  "alert_intro": "Quy định đã trở nên khắt khe hơn. Vui lòng đọc phần này trước:",
+  "alert_source": "Nguồn: Hướng dẫn của Cơ quan Cảnh sát Quốc gia (NPA) và Cảnh sát Thủ đô Tokyo về thay đổi quy định tháng 10 năm 2025.",
+  "checked_note": "Hướng dẫn này đã được kiểm tra vào ngày 3 tháng 12 năm 2026 theo các nguồn ở trên. Quy định có thể thay đổi — quyết định cuối cùng thuộc về trung tâm sát hạch lái xe của tỉnh nơi bạn sống. Đây là BẢN MẪU để xem xét, chưa chính thức đăng tải.",
+  "docs_1": "☐ Bằng lái xe nước ngoài (bản gốc)",
+  "docs_2": "☐ Bản dịch tiếng Nhật của bằng lái — chỉ từ nguồn được chỉ định: JAF, đại sứ quán/lãnh sự quán của nước bạn, hoặc tổ chức được chỉ định khác (đối với bằng lái Philippines, ZIPLUS cũng nằm trong danh sách được chỉ định của Tokyo)",
+  "docs_3": "☐ Hộ chiếu thể hiện thời gian bạn ở nước cấp bằng — mang theo cả hộ chiếu cũ",
+  "docs_4": "☐ Bản sao giấy chứng nhận cư trú (juminhyo) có ghi các thông tin của cư dân nước ngoài: quốc tịch, tư cách lưu trú, thời gian lưu trú và số thẻ cư trú — hãy yêu cầu tòa thị chính ghi rõ các thông tin này",
+  "docs_5": "☐ Thẻ cư trú (hoặc thẻ My Number / giấy tờ tùy thân khác xuất trình tại trung tâm)",
+  "docs_6": "☐ Một ảnh: 3.0 × 2.4 cm, chụp trong vòng 6 tháng gần đây, không đội mũ, không có nền",
+  "docs_7": "☐ Lệ phí (xem bên dưới — khác nhau tùy theo tỉnh)",
+  "docs_8": "☐ Nếu bằng lái của bạn không ghi ngày bạn được cấp bằng lần đầu: hồ sơ lái xe do cơ quan cấp bằng cấp",
+  "docs_note": "Mang theo bản gốc. Trung tâm có thể yêu cầu thêm giấy tờ tùy theo quốc gia của bạn — hãy kiểm tra danh sách của tỉnh bạn trước khi đi.",
+  "elig_1": "Bằng lái nước ngoài của bạn còn hiệu lực (chưa hết hạn).",
+  "elig_2": "Sau khi được cấp bằng, bạn đã ở nước cấp bằng tổng cộng 3 tháng trở lên. Bạn chứng minh điều này bằng dấu xuất nhập cảnh trong hộ chiếu, hoặc hồ sơ xuất nhập cảnh nếu bạn đã qua cửa tự động.",
+  "elig_3": "Bạn sống ở Nhật Bản và nộp đơn trực tiếp tại trung tâm sát hạch lái xe của tỉnh ghi trên giấy chứng nhận cư trú của bạn. Không ai có thể nộp đơn thay bạn.",
+  "elig_4": "Chỉ có Giấy phép lái xe quốc tế (IDP) thì không thể đổi được — bạn cần chính bằng lái.",
+  "exempt_intro": "Bằng lái từ 29 quốc gia và vùng lãnh thổ sau đây được miễn phần kiểm tra kiến thức và kiểm tra lái xe (vẫn áp dụng kiểm tra hồ sơ và kiểm tra khả năng):",
+  "exempt_list": "Iceland, Ireland, Vương quốc Anh, Ý, Úc, Áo, Hà Lan, Canada, Hàn Quốc, Hy Lạp, Thụy Sĩ, Thụy Điển, Tây Ban Nha, Slovenia, Cộng hòa Séc, Đan Mạch, Đức, New Zealand, Na Uy, Hungary, Phần Lan, Pháp, Bỉ, Ba Lan, Bồ Đào Nha, Monaco, Luxembourg, Đài Loan, Hoa Kỳ — chỉ gồm Colorado, Hawaii, Maryland, Ohio, Oregon, Virginia và Washington",
+  "fail_1": "Không chứng minh được 3 tháng — không có dấu trong hộ chiếu (cửa tự động) và không có hồ sơ xuất nhập cảnh. Hãy lấy hồ sơ sớm.",
+  "fail_2": "Juminhyo thiếu các thông tin bắt buộc — hãy yêu cầu tòa thị chính ghi quốc tịch, tư cách lưu trú, thời gian lưu trú và số thẻ cư trú.",
+  "fail_3": "Bản dịch không đúng — bản dịch tự làm hoặc không được chứng nhận sẽ không được chấp nhận.",
+  "fail_4": "Bằng lái hết hạn trước ngày kiểm tra lái xe — buổi kiểm tra có thể được đặt lịch sau vài tuần hoặc vài tháng; hãy gia hạn trước nếu sắp hết hạn.",
+  "fail_5": "Chuẩn bị không đủ cho mức 45/50 — phần kiểm tra kiến thức mới có cùng tiêu chuẩn như bằng lái mới của Nhật Bản. Hãy học luật lệ, không chỉ học biển báo.",
+  "fail_6": "Thói quen lái xe ở quê nhà — phần kiểm tra lái xe chấm điểm theo cách của Nhật: kiểm tra an toàn, dừng ở đường ngang và vạch qua đường cho người đi bộ, và quy trình trong sân thi. Hãy luyện tập theo cách của Nhật.",
+  "fees_application": "Phí nộp đơn",
+  "fees_application_amount": "¥2,500",
+  "fees_issuance": "Phí cấp bằng lái",
+  "fees_issuance_amount": "¥2,350",
+  "fees_translation": "Bản dịch (JAF / nơi khác)",
+  "fees_translation_note": "Tính riêng — hãy kiểm tra giá hiện tại trước khi nộp đơn",
+  "fees_item": "Hạng mục",
+  "fees_note": "Lệ phí và chi tiết khác nhau tùy theo tỉnh. Luôn xác nhận số tiền, cách đặt lịch và giờ làm việc với trung tâm sát hạch lái xe của tỉnh bạn.",
+  "fees_tokyo": "Tokyo (xe ô tô thông thường)",
+  "footer": "Japan Drive Sensei · Một phần của Peakademy — Học tập tại Nhật Bản",
+  "kicker": "Japan Drive Sensei · Peakademy",
+  "title": "Gaimen Kirikae — Đổi bằng lái xe nước ngoài sang bằng lái Nhật Bản | Japan Drive Sensei",
+  "philippines_note": "Philippines KHÔNG nằm trong danh sách này. Người có bằng lái Philippines phải thi cả phần kiểm tra kiến thức và kiểm tra lái xe. Hãy chuẩn bị — các bài luyện tập của Drive Sensei có thể giúp bạn phần kiến thức.",
+  "elig_heading": "1. Bạn có thể nộp đơn không? Kiểm tra trước",
+  "docs_heading": "2. Danh sách giấy tờ cần chuẩn bị",
+  "steps_heading": "3. Những gì diễn ra tại trung tâm sát hạch lái xe",
+  "exempt_heading": "4. Các quốc gia được miễn cả hai phần kiểm tra",
+  "fees_heading": "5. Lệ phí — ví dụ ở Tokyo",
+  "fail_heading": "6. Những lý do thường gặp khiến hồ sơ bị trượt",
+  "source_1": "Cơ quan Cảnh sát Quốc gia — Dành cho người có bằng lái xe nước ngoài (PDF)",
+  "source_2": "JAF — Chuyển đổi sang bằng lái xe Nhật Bản",
+  "source_3": "Cảnh sát Thủ đô Tokyo — Giấy tờ cần thiết (PDF)",
+  "sources_heading": "Nguồn — hãy kiểm tra các trang chính thức",
+  "step_1": "Nộp đơn và kiểm tra hồ sơ — nhân viên kiểm tra bằng lái, bản dịch, juminhyo của bạn, và đếm số ngày bạn ở nước cấp bằng dựa trên hộ chiếu của bạn.",
+  "step_2": "Kiểm tra khả năng — chủ yếu là thị lực. Đối với xe ô tô thông thường ở Tokyo: 0.7 trở lên khi nhìn bằng cả hai mắt, 0.3 trở lên ở mỗi mắt (được phép đeo kính/kính áp tròng).",
+  "step_3": "Kiểm tra kiến thức — nếu quốc gia của bạn không được miễn: 50 câu hỏi, cần đúng 45 câu để đạt. Tokyo tổ chức bằng 20 ngôn ngữ, bao gồm tiếng Anh và tiếng Tagalog.",
+  "step_4": "Kiểm tra lái xe — nếu không được miễn: lái xe trên sân thi của trung tâm, thường đặt lịch vào một ngày khác. Bằng lái nước ngoài của bạn phải còn hiệu lực vào ngày đó.",
+  "step_5": "Cấp bằng lái — đóng phí cấp bằng và nhận bằng lái Nhật Bản của bạn.",
+  "hero_sub": "Cách đổi bằng lái xe nước ngoài sang bằng lái xe Nhật Bản — từng bước, bằng ngôn ngữ đơn giản, dễ hiểu.",
+  "h1": "Gaimen Kirikae 外免切替"
+ },
+ "ko": {
+  "alert_1": "이제 주민표(juminhyo) 제출이 필요합니다. 관광객과 단기 체류자는 더 이상 면허를 전환할 수 없습니다.",
+  "alert_2": "지식 확인: 50문제 중 45문제(90%)를 맞혀야 합니다 — 예전에는 10문제 중 7문제를 맞히면 합격이었습니다.",
+  "alert_3": "운전 확인이 예전보다 엄격해졌습니다.",
+  "alert_heading": "⚠ 큰 변경 — 2025년 10월 1일",
+  "alert_intro": "규칙이 더 엄격해졌습니다. 먼저 이 부분을 읽어 주세요:",
+  "alert_source": "출처: 경찰청(NPA)과 경시청의 2025년 10월 규칙 변경 안내.",
+  "checked_note": "이 가이드는 2026년 12월 3일에 위 출처를 기준으로 확인했습니다. 규칙은 바뀔 수 있습니다 — 최종 판단은 거주지 도도부현의 면허 센터가 합니다. 이것은 검토용 샘플이며 아직 공개되지 않았습니다.",
+  "docs_1": "☐ 외국 운전면허증 (원본)",
+  "docs_2": "☐ 면허증의 일본어 번역문 — 지정된 기관에서 받은 것만 인정됩니다: JAF, 본국 대사관/영사관, 또는 기타 지정 기관 (필리핀 면허증의 경우 ZIPLUS도 도쿄의 지정 목록에 있습니다)",
+  "docs_3": "☐ 발급 국가에서의 체류를 보여주는 여권 — 옛 여권도 가져오세요",
+  "docs_4": "☐ 외국인 주민 항목이 표시된 주민표(juminhyo) 사본: 국적, 체류 자격, 체류 기간, 재류카드 번호 — 시청에서 이 항목들이 표시되도록 요청하세요",
+  "docs_5": "☐ 재류카드 (또는 마이넘버 카드 / 센터에서 제시하는 기타 신분증)",
+  "docs_6": "☐ 사진 1장: 3.0 × 2.4 cm, 최근 6개월 이내 촬영, 모자 착용 금지, 배경 없음",
+  "docs_7": "☐ 수수료 (아래 참조 — 도도부현마다 다릅니다)",
+  "docs_8": "☐ 면허증에 처음 면허를 취득한 날짜가 표시되어 있지 않은 경우: 발급 기관이 발행한 운전 기록",
+  "docs_note": "원본을 가져오세요. 국가에 따라 센터가 추가 서류를 요구할 수 있습니다 — 가기 전에 거주지 도도부현의 목록을 확인하세요.",
+  "elig_1": "외국 면허증이 유효합니다 (만료되지 않았습니다).",
+  "elig_2": "그 면허를 취득한 후, 발급 국가에 합계 3개월 이상 체류했습니다. 이는 여권의 출입국 도장이나, 자동 게이트를 이용한 경우 출입국 기록으로 증명합니다.",
+  "elig_3": "일본에 살고 있으며, 주민표에 적힌 도도부현의 면허 센터에서 본인이 직접 신청합니다. 누구도 대신 신청할 수 없습니다.",
+  "elig_4": "국제운전면허증(IDP)만으로는 전환할 수 없습니다 — 면허증 자체가 필요합니다.",
+  "exempt_intro": "다음 29개 국가 및 지역의 면허증은 지식 확인과 운전 확인이 면제됩니다 (서류 심사와 적성 검사는 여전히 적용됩니다):",
+  "exempt_list": "아이슬란드, 아일랜드, 영국, 이탈리아, 호주, 오스트리아, 네덜란드, 캐나다, 한국, 그리스, 스위스, 스웨덴, 스페인, 슬로베니아, 체코 공화국, 덴마크, 독일, 뉴질랜드, 노르웨이, 헝가리, 핀란드, 프랑스, 벨기에, 폴란드, 포르투갈, 모나코, 룩셈부르크, 대만, 미국 — 콜로라도, 하와이, 메릴랜드, 오하이오, 오리건, 버지니아, 워싱턴만 해당",
+  "fail_1": "3개월을 증명할 수 없음 — 여권에 도장이 없고 (자동 게이트), 출입국 기록도 없습니다. 기록을 미리 준비하세요.",
+  "fail_2": "주민표에 필요한 항목이 없음 — 시청에 국적, 체류 자격, 체류 기간, 재류카드 번호를 포함해 달라고 요청하세요.",
+  "fail_3": "잘못된 번역문 — 본인이 직접 번역했거나 인증되지 않은 번역문은 인정되지 않습니다.",
+  "fail_4": "운전 확인 전에 면허가 만료됨 — 운전 확인은 몇 주 또는 몇 달 뒤로 예약될 수 있습니다; 만료가 가까우면 먼저 갱신하세요.",
+  "fail_5": "45/50에 대한 준비 부족 — 새로운 지식 확인은 일본 면허를 새로 취득하는 것과 같은 기준입니다. 표지판만이 아니라 규칙을 공부하세요.",
+  "fail_6": "고국의 운전 습관 — 운전 확인은 일본식 안전 확인, 건널목과 횡단보도에서의 정지, 코스 절차를 평가합니다. 일본 방식으로 연습하세요.",
+  "fees_application": "신청 수수료",
+  "fees_application_amount": "¥2,500",
+  "fees_issuance": "면허증 발급 수수료",
+  "fees_issuance_amount": "¥2,350",
+  "fees_translation": "번역 (JAF / 기타)",
+  "fees_translation_note": "별도 — 신청하기 전에 현재 가격을 확인하세요",
+  "fees_item": "항목",
+  "fees_note": "수수료와 세부 사항은 도도부현마다 다릅니다. 금액, 예약 방법, 운영 시간은 반드시 본인의 도도부현 면허 센터에 확인하세요.",
+  "fees_tokyo": "도쿄 (보통 자동차)",
+  "footer": "Japan Drive Sensei · Peakademy의 일부 — 일본에서의 배움",
+  "kicker": "Japan Drive Sensei · Peakademy",
+  "title": "외면절체 — 외국 운전면허를 일본 면허로 전환하기 | Japan Drive Sensei",
+  "philippines_note": "필리핀은 이 목록에 없습니다. 필리핀 면허 소지자는 지식 확인과 운전 확인을 모두 받아야 합니다. 준비하세요 — Drive Sensei 연습 문제가 지식 부분에 도움이 될 수 있습니다.",
+  "elig_heading": "1. 신청할 수 있나요? 먼저 확인하세요",
+  "docs_heading": "2. 서류 체크리스트",
+  "steps_heading": "3. 면허 센터에서 진행되는 절차",
+  "exempt_heading": "4. 두 가지 확인이 모두 면제되는 국가",
+  "fees_heading": "5. 수수료 — 도쿄 예시",
+  "fail_heading": "6. 자주 실패하는 이유",
+  "source_1": "경찰청 — 외국 운전면허 소지자 안내 (PDF)",
+  "source_2": "JAF — 일본 면허로 전환하기",
+  "source_3": "경시청 — 필요 서류 (PDF)",
+  "sources_heading": "출처 — 공식 페이지를 확인하세요",
+  "step_1": "신청 및 서류 심사 — 직원이 면허증, 번역문, 주민표를 확인하고, 여권을 보고 발급 국가에서의 체류 일수를 셉니다.",
+  "step_2": "적성 검사 — 주로 시력 검사입니다. 도쿄의 보통 자동차 면허 기준: 양쪽 눈 0.7 이상, 각 눈 0.3 이상 (안경/콘택트렌즈 착용 가능).",
+  "step_3": "지식 확인 — 면제 국가가 아닌 경우: 50문제 중 45문제를 맞혀야 합격입니다. 도쿄에서는 영어와 타갈로그어를 포함해 20개 언어로 제공됩니다.",
+  "step_4": "운전 확인 — 면제 대상이 아닌 경우: 센터 코스에서 운전하며, 보통 다른 날로 예약합니다. 그날에도 외국 면허증이 유효해야 합니다.",
+  "step_5": "면허 발급 — 발급 수수료를 내고 일본 면허증을 받습니다.",
+  "hero_sub": "외국 운전면허를 일본 면허로 전환하는 방법 — 단계별로, 쉽고 간단한 말로 설명합니다.",
+  "h1": "Gaimen Kirikae 外免切替"
+ },
+ "ne": {
+  "alert_3": "ड्राइभिङ जाँच पहिलेभन्दा कडा भएको छ।",
+  "alert_heading": "⚠ ठूलो परिवर्तन — 1 October 2025",
+  "alert_intro": "नियमहरू कडा भएका छन्। कृपया पहिले यो पढ्नुहोस्:",
+  "alert_1": "निवास अभिलेख (juminhyo) अब अनिवार्य छ। पर्यटक र छोटो अवधिका आगन्तुकहरूले अब लाइसेन्स रूपान्तरण गर्न सक्दैनन्।",
+  "alert_2": "ज्ञान जाँच: 50 questions, तपाईंलाई 45 correct (90%) चाहिन्छ — पहिले यो 10 questions थियो, उत्तीर्ण हुन 7 चाहिन्थ्यो।",
+  "alert_source": "स्रोत: October 2025 को नियम परिवर्तनबारे राष्ट्रिय प्रहरी निकाय (NPA) र टोकियो महानगरीय प्रहरीको मार्गदर्शन।",
+  "checked_note": "गाइड माथिका स्रोतहरूविरुद्ध 3 Dec 2026 मा जाँच गरिएको। नियमहरू परिवर्तन हुन सक्छन् — तपाईंको प्रिफेक्चरको लाइसेन्स केन्द्र नै अन्तिम निर्णय हो।",
+  "docs_7": "☐ शुल्कहरू (तल हेर्नुहोस् — तिनीहरू प्रिफेक्चरअनुसार फरक हुन्छन्)",
+  "docs_4": "☐ विदेशी बासिन्दाका विवरणहरू देखाउने निवास अभिलेख (juminhyo) को प्रतिलिपि: राष्ट्रियता, निवासको स्थिति, बसाइको अवधि, र निवास कार्ड नम्बर — नगर कार्यालयसँग ती विवरणहरू देखिने गरी माग्नुहोस्",
+  "docs_1": "☐ विदेशी ड्राइभिङ लाइसेन्स (मूल प्रति)",
+  "docs_3": "☐ जारी गर्ने देशमा तपाईंको बसाइ देखाउने राहदानी(हरू) — पुराना राहदानीहरू पनि ल्याउनुहोस्",
+  "docs_6": "☐ एउटा फोटो: 3.0 × 2.4 cm, पछिल्ला 6 months भित्र खिचिएको, टोपी बिना, पृष्ठभूमि बिना",
+  "docs_8": "☐ यदि तपाईंको लाइसेन्समा तपाईंले पहिलो पटक पाएको मिति देखिँदैन भने: जारी गर्ने निकायबाट ड्राइभिङ अभिलेख",
+  "docs_5": "☐ निवास कार्ड (वा My Number कार्ड / केन्द्रमा देखाइने अर्को परिचयपत्र)",
+  "docs_2": "☐ तपाईंको लाइसेन्सको जापानी अनुवाद — तोकिएको स्रोतबाट मात्र: JAF, तपाईंको दूतावास/वाणिज्य दूतावास, वा अर्को तोकिएको संस्था (फिलिपिनी लाइसेन्सका लागि, टोकियोको सूचीमा ZIPLUS पनि तोकिएको छ)",
+  "docs_heading": "2. कागजातहरूको सूची",
+  "docs_note": "मूल प्रतिहरू ल्याउनुहोस्। केन्द्रहरूले तपाईंको देशअनुसार थप कागजातहरू माग्न सक्छन् — जानुअघि आफ्नो प्रिफेक्चरको सूची जाँच गर्नुहोस्।",
+  "elig_2": "त्यो लाइसेन्स पाएपछि, तपाईंले त्यो जारी गरेको देशमा कुल 3 months वा बढी बस्नुभयो। तपाईंले यो राहदानीको प्रवेश/निकास छापले प्रमाणित गर्नुहुन्छ, वा तपाईंले स्वचालित गेट प्रयोग गर्नुभएको भए प्रवेश/निकास अभिलेखले।",
+  "elig_heading": "1. के तपाईं आवेदन दिन सक्नुहुन्छ? पहिले जाँच गर्नुहोस्",
+  "elig_4": "अन्तर्राष्ट्रिय ड्राइभिङ परमिट (IDP) मात्र रूपान्तरण गर्न सकिँदैन — तपाईंलाई लाइसेन्स आफैं चाहिन्छ।",
+  "elig_3": "तपाईं जापानमा बस्नुहुन्छ र आफ्नो निवास अभिलेखमा भएको प्रिफेक्चरको लाइसेन्स केन्द्रमा आफैं उपस्थित भएर आवेदन दिनुहुन्छ। कसैले पनि तपाईंको तर्फबाट आवेदन दिन सक्दैन।",
+  "elig_1": "तपाईंको विदेशी लाइसेन्स मान्य छ (म्याद सकिएको छैन)।",
+  "exempt_heading": "4. दुवै परीक्षण छुट पाउने देशहरू",
+  "exempt_intro": "यी 29 countries and regions का लाइसेन्सहरूले ज्ञान र ड्राइभिङ जाँच छुट पाउँछन् (कागजात जाँच र योग्यता परीक्षण अझै लागू हुन्छ):",
+  "exempt_list": "आइसल्यान्ड, आयरल्यान्ड, संयुक्त अधिराज्य, इटाली, अस्ट्रेलिया, अस्ट्रिया, नेदरल्यान्ड्स, क्यानडा, दक्षिण कोरिया, ग्रीस, स्विट्जरल्यान्ड, स्विडेन, स्पेन, स्लोभेनिया, चेक गणतन्त्र, डेनमार्क, जर्मनी, न्युजिल्यान्ड, नर्वे, हंगेरी, फिनल्यान्ड, फ्रान्स, बेल्जियम, पोल्यान्ड, पोर्चुगल, मोनाको, लक्जमबर्ग, ताइवान, संयुक्त राज्य अमेरिका — केवल Colorado, Hawaii, Maryland, Ohio, Oregon, Virginia र Washington",
+  "fail_1": "3 months प्रमाणित गर्न नसक्नु — राहदानीमा छाप छैन (स्वचालित गेट) र प्रवेश/निकास अभिलेख छैन। अभिलेखहरू चाँडै प्राप्त गर्नुहोस्।",
+  "fail_4": "ड्राइभिङ जाँचअघि लाइसेन्सको म्याद सकिनु — जाँच हप्ता वा महिनापछि बुक हुन सक्छ; म्याद नजिक छ भने पहिले नवीकरण गर्नुहोस्।",
+  "fail_6": "घरदेशका ड्राइभिङ बानीहरू — ड्राइभिङ जाँचले जापानी शैलीका सुरक्षा जाँचहरू, क्रसिङ र पैदल यात्री क्रसिङहरूमा रोक, र कोर्स प्रक्रियाको मूल्याङ्कन गर्छ। जापानी तरिकाले अभ्यास गर्नुहोस्।",
+  "fail_heading": "6. असफल हुने सामान्य बिन्दुहरू",
+  "fail_2": "Juminhyo मा आवश्यक विवरणहरू छुट्नु — नगर कार्यालयलाई राष्ट्रियता, निवासको स्थिति, बसाइको अवधि, र निवास कार्ड नम्बर समावेश गर्न भन्नुहोस्।",
+  "fail_5": "45/50 का लागि कम तयारी — नयाँ ज्ञान जाँच नयाँ जापानी लाइसेन्सकै समान स्तरको छ। केवल संकेतहरू होइन, नियमहरू अध्ययन गर्नुहोस्।",
+  "fail_3": "गलत अनुवाद — आफैंले बनाएको वा अप्रमाणित अनुवाद स्वीकार गरिँदैन।",
+  "fees_application": "आवेदन शुल्क",
+  "fees_application_amount": "¥2,500",
+  "fees_heading": "5. शुल्कहरू — टोकियोको उदाहरण",
+  "fees_issuance": "लाइसेन्स जारी शुल्क",
+  "fees_issuance_amount": "¥2,350",
+  "fees_item": "विवरण",
+  "fees_note": "शुल्क र विवरणहरू प्रिफेक्चरअनुसार फरक हुन्छन्। सधैं आफ्नै प्रिफेक्चरको लाइसेन्स केन्द्रसँग रकम, बुकिङ विधि, र खुल्ने समय पुष्टि गर्नुहोस्।",
+  "fees_tokyo": "टोकियो (साधारण कार)",
+  "fees_translation": "अनुवाद (JAF / अन्य)",
+  "fees_translation_note": "छुट्टै — आवेदन दिनुअघि हालको मूल्य जाँच गर्नुहोस्",
+  "footer": "Japan Drive Sensei · Peakademy को भाग — जापानमा सिकाइ",
+  "hero_sub": "विदेशी ड्राइभिङ लाइसेन्सलाई जापानी लाइसेन्समा कसरी रूपान्तरण गर्ने — चरणबद्ध रूपमा, सरल नेपालीमा।",
+  "h1": "Gaimen Kirikae 外免切替",
+  "kicker": "Japan Drive Sensei · Peakademy",
+  "philippines_note": "फिलिपिन्स यो सूचीमा छैन। फिलिपिनी लाइसेन्स धारकहरूले ज्ञान जाँच र ड्राइभिङ जाँच दुवै दिन्छन्। कृपया तयारी गर्नुहोस् — Drive Sensei अभ्यास परीक्षणहरूले ज्ञान भागमा मद्दत गर्न सक्छन्।",
+  "source_2": "JAF — जापानी लाइसेन्समा स्थानान्तरण",
+  "source_1": "राष्ट्रिय प्रहरी निकाय — विदेशी ड्राइभर लाइसेन्स धारकहरूका लागि (PDF)",
+  "source_3": "टोकियो महानगरीय प्रहरी — आवश्यक कागजातहरू (PDF)",
+  "sources_heading": "स्रोतहरू — आधिकारिक पृष्ठहरू जाँच गर्नुहोस्",
+  "step_1": "आवेदन र कागजात जाँच — कर्मचारीहरूले तपाईंको लाइसेन्स, अनुवाद, juminhyo जाँच गर्छन्, र तपाईंको राहदानीबाट जारी गर्ने देशमा तपाईंका दिनहरू गन्छन्।",
+  "step_2": "योग्यता परीक्षण — मुख्यतः आँखाको दृष्टि। टोकियोमा साधारण कारका लागि: दुवै आँखाले 0.7 वा राम्रो, प्रत्येक आँखामा 0.3 वा राम्रो (चस्मा/कन्ट्याक्ट लेन्स लगाउन पाइन्छ)।",
+  "step_3": "ज्ञान जाँच — यदि तपाईंको देश छुटमा छैन भने: 50 questions, उत्तीर्ण हुन 45 चाहिन्छ। टोकियोले यो अंग्रेजी र तागालोगसहित 20 भाषाहरूमा प्रदान गर्छ।",
+  "step_4": "ड्राइभिङ जाँच — यदि छुट छैन भने: केन्द्रको कोर्समा ड्राइभ, सामान्यतया छुट्टै दिनका लागि बुक गरिन्छ। त्यो दिन तपाईंको विदेशी लाइसेन्स अझै मान्य हुनुपर्छ।",
+  "step_5": "लाइसेन्स जारी — जारी शुल्क तिर्नुहोस् र आफ्नो जापानी लाइसेन्स प्राप्त गर्नुहोस्।",
+  "steps_heading": "3. लाइसेन्स केन्द्रमा के हुन्छ",
+  "title": "गाइमेन किरिकाए — तपाईंको विदेशी लाइसेन्स रूपान्तरण गर्नुहोस् | Japan Drive Sensei"
+ },
+ "id": {
+  "alert_3": "Ujian praktik mengemudi lebih ketat dari sebelumnya.",
+  "alert_heading": "⚠ Perubahan besar — 1 October 2025",
+  "alert_intro": "Aturannya menjadi lebih ketat. Harap baca ini terlebih dahulu:",
+  "alert_1": "Catatan kependudukan (juminhyo) sekarang wajib. Turis dan pengunjung jangka pendek tidak dapat lagi menukar lisensi.",
+  "alert_2": "Pemeriksaan pengetahuan: 50 questions, Anda membutuhkan 45 correct (90%) — sebelumnya 10 questions, 7 untuk lulus.",
+  "alert_source": "Sumber: panduan Badan Kepolisian Nasional (NPA) dan Kepolisian Metropolitan Tokyo tentang perubahan aturan October 2025.",
+  "checked_note": "Panduan diperiksa pada 3 Dec 2026 terhadap sumber-sumber di atas. Aturan dapat berubah — pusat lisensi prefektur Anda adalah keputusan akhir.",
+  "docs_7": "☐ Biaya (lihat di bawah — biayanya berbeda menurut prefektur)",
+  "docs_4": "☐ Salinan catatan kependudukan (juminhyo) yang menunjukkan data penduduk asing: kewarganegaraan, status kependudukan, masa tinggal, dan nomor kartu penduduk — mintalah kepada balai kota dengan data tersebut ditampilkan",
+  "docs_1": "☐ Surat izin mengemudi asing (asli)",
+  "docs_3": "☐ Paspor yang menunjukkan masa tinggal Anda di negara penerbit — bawa juga paspor lama",
+  "docs_6": "☐ Satu foto: 3.0 × 2.4 cm, diambil dalam 6 months terakhir, tanpa topi, tanpa latar belakang",
+  "docs_8": "☐ Jika lisensi Anda tidak menunjukkan tanggal pertama kali Anda memperolehnya: catatan mengemudi dari otoritas penerbit",
+  "docs_5": "☐ Kartu penduduk (atau kartu My Number / kartu identitas lain yang ditunjukkan di pusat lisensi)",
+  "docs_2": "☐ Terjemahan bahasa Jepang dari lisensi Anda — hanya dari sumber yang ditunjuk: JAF, kedutaan/konsulat Anda, atau organisasi lain yang ditunjuk (untuk lisensi Filipina, ZIPLUS juga ditunjuk dalam daftar Tokyo)",
+  "docs_heading": "2. Daftar periksa dokumen",
+  "docs_note": "Bawa dokumen asli. Pusat lisensi mungkin meminta dokumen tambahan tergantung negara Anda — periksa daftar prefektur Anda sebelum pergi.",
+  "elig_2": "Setelah Anda mendapatkan lisensi tersebut, Anda tinggal di negara yang menerbitkannya selama total 3 months atau lebih. Anda membuktikannya dengan cap masuk/keluar paspor, atau catatan masuk/keluar jika Anda menggunakan gerbang otomatis.",
+  "elig_heading": "1. Bisakah Anda mengajukan? Periksa dulu",
+  "elig_4": "Surat Izin Mengemudi Internasional (IDP) saja tidak dapat ditukar — Anda membutuhkan lisensinya sendiri.",
+  "elig_3": "Anda tinggal di Jepang dan mengajukan secara langsung di pusat lisensi prefektur yang tercantum pada catatan kependudukan Anda. Tidak ada orang lain yang dapat mengajukan untuk Anda.",
+  "elig_1": "Lisensi asing Anda masih berlaku (belum kedaluwarsa).",
+  "exempt_heading": "4. Negara yang melewati kedua ujian",
+  "exempt_intro": "Lisensi dari 29 countries and regions ini melewati pemeriksaan pengetahuan dan praktik mengemudi (pemeriksaan dokumen dan tes kemampuan tetap berlaku):",
+  "exempt_list": "Islandia, Irlandia, Britania Raya, Italia, Australia, Austria, Belanda, Kanada, Korea Selatan, Yunani, Swiss, Swedia, Spanyol, Slovenia, Republik Ceko, Denmark, Jerman, Selandia Baru, Norwegia, Hongaria, Finlandia, Prancis, Belgia, Polandia, Portugal, Monako, Luksemburg, Taiwan, Amerika Serikat — hanya Colorado, Hawaii, Maryland, Ohio, Oregon, Virginia & Washington",
+  "fail_1": "Tidak dapat membuktikan 3 months — tidak ada cap paspor (gerbang otomatis) dan tidak ada catatan masuk/keluar. Dapatkan catatannya sejak awal.",
+  "fail_4": "Lisensi kedaluwarsa sebelum ujian praktik — ujian dapat dipesan berminggu-minggu atau berbulan-bulan kemudian; perbarui dulu jika masa berlakunya hampir habis.",
+  "fail_6": "Kebiasaan mengemudi dari negara asal — ujian praktik menilai pemeriksaan keselamatan gaya Jepang, berhenti di perlintasan dan penyeberangan pejalan kaki, serta prosedur lintasan. Berlatihlah dengan cara Jepang.",
+  "fail_heading": "6. Titik kegagalan yang umum",
+  "fail_2": "Juminhyo tidak mencantumkan data yang wajib — mintalah balai kota untuk mencantumkan kewarganegaraan, status kependudukan, masa tinggal, dan nomor kartu penduduk.",
+  "fail_5": "Kurang persiapan untuk 45/50 — pemeriksaan pengetahuan yang baru setara standarnya dengan lisensi Jepang baru. Pelajari aturannya, bukan hanya rambu.",
+  "fail_3": "Terjemahan yang salah — terjemahan buatan sendiri atau yang tidak bersertifikat tidak diterima.",
+  "fees_application": "Biaya permohonan",
+  "fees_application_amount": "¥2,500",
+  "fees_heading": "5. Biaya — contoh Tokyo",
+  "fees_issuance": "Biaya penerbitan lisensi",
+  "fees_issuance_amount": "¥2,350",
+  "fees_item": "Item",
+  "fees_note": "Biaya dan detail berbeda menurut prefektur. Selalu konfirmasikan jumlah, cara pemesanan, dan jam buka dengan pusat lisensi prefektur Anda sendiri.",
+  "fees_tokyo": "Tokyo (mobil biasa)",
+  "fees_translation": "Terjemahan (JAF / lainnya)",
+  "fees_translation_note": "Terpisah — periksa harga saat ini sebelum Anda mengajukan",
+  "footer": "Japan Drive Sensei · Bagian dari Peakademy — Belajar di Jepang",
+  "hero_sub": "Cara menukar surat izin mengemudi asing menjadi lisensi Jepang — langkah demi langkah, dalam bahasa Indonesia yang sederhana.",
+  "h1": "Gaimen Kirikae 外免切替",
+  "kicker": "Japan Drive Sensei · Peakademy",
+  "philippines_note": "Filipina TIDAK ada dalam daftar ini. Pemegang lisensi Filipina mengikuti pemeriksaan pengetahuan dan ujian praktik mengemudi. Harap bersiap — tes latihan Drive Sensei dapat membantu untuk bagian pengetahuan.",
+  "source_2": "JAF — Beralih ke Lisensi Jepang",
+  "source_1": "Badan Kepolisian Nasional — Untuk Pemegang Surat Izin Mengemudi Asing (PDF)",
+  "source_3": "Kepolisian Metropolitan Tokyo — Dokumen yang Diperlukan (PDF)",
+  "sources_heading": "Sumber — periksa halaman resmi",
+  "step_1": "Permohonan & pemeriksaan dokumen — petugas memeriksa lisensi, terjemahan, dan juminhyo Anda, serta menghitung hari Anda di negara penerbit dari paspor Anda.",
+  "step_2": "Tes kemampuan — terutama penglihatan. Untuk mobil biasa di Tokyo: 0.7 atau lebih baik dengan kedua mata, 0.3 atau lebih baik di setiap mata (kacamata/lensa kontak diperbolehkan).",
+  "step_3": "Pemeriksaan pengetahuan — jika negara Anda tidak dikecualikan: 50 questions, 45 untuk lulus. Tokyo menawarkannya dalam 20 bahasa, termasuk bahasa Inggris dan Tagalog.",
+  "step_4": "Ujian praktik mengemudi — jika tidak dikecualikan: mengemudi di lintasan pusat lisensi, biasanya dipesan pada hari terpisah. Lisensi asing Anda harus tetap berlaku pada hari itu.",
+  "step_5": "Lisensi diterbitkan — bayar biaya penerbitan dan terima lisensi Jepang Anda.",
+  "steps_heading": "3. Apa yang terjadi di pusat lisensi",
+  "title": "Gaimen Kirikae — Tukarkan Lisensi Asing Anda | Japan Drive Sensei"
+ },
+ "my": {
+  "alert_3": "မောင်းနှင်မှု စစ်ဆေးခြင်းသည် ယခင်ကထက် ပိုမိုတင်းကျပ်လာသည်။",
+  "alert_heading": "⚠ ကြီးမားသော ပြောင်းလဲမှု — 1 October 2025",
+  "alert_intro": "စည်းမျဉ်းများ ပိုမိုတင်းကျပ်လာသည်။ ကျေးဇူးပြု၍ ဤအရာကို ဦးစွာ ဖတ်ပါ:",
+  "alert_1": "နေထိုင်မှု မှတ်တမ်း (juminhyo) ယခု လိုအပ်သည်။ ခရီးသွားများနှင့် ကာလတို လာရောက်သူများသည် လိုင်စင်ကို ယခုအခါ လဲလှယ်၍ မရတော့ပါ။",
+  "alert_2": "အသိပညာ စစ်ဆေးမှု: 50 questions, သင်သည် 45 correct (90%) လိုအပ်သည် — ယခင်က 10 questions ဖြစ်ပြီး အောင်မြင်ရန် 7 လိုအပ်ခဲ့သည်။",
+  "alert_source": "အရင်းအမြစ်: October 2025 စည်းမျဉ်း ပြောင်းလဲမှုနှင့် ပတ်သက်သော အမျိုးသားရဲတပ်ဖွဲ့ အေဂျင်စီ (NPA) နှင့် တိုကျို မက်ထရိုပိုလီတန် ရဲတပ်ဖွဲ့၏ လမ်းညွှန်ချက်။",
+  "checked_note": "",
+  "docs_7": "☐ အခကြေးငွေများ (အောက်တွင် ကြည့်ပါ — ၎င်းတို့သည် စီရင်စုအလိုက် ကွဲပြားသည်)",
+  "docs_4": "☐ နိုင်ငံခြားနေထိုင်သူ အချက်အလက်များ ပြသသော နေထိုင်မှု မှတ်တမ်း (juminhyo) မိတ္တူ: လူမျိုး၊ နေထိုင်မှု အခြေအနေ၊ နေထိုင်ကာလနှင့် နေထိုင်သူ ကတ် နံပါတ် — မြို့တော်ခန်းမထံ ထိုအချက်အလက်များ ပြသပေးရန် တောင်းဆိုပါ",
+  "docs_1": "☐ နိုင်ငံခြား ယာဉ်မောင်းလိုင်စင် (မူရင်း)",
+  "docs_3": "☐ ထုတ်ပေးသော နိုင်ငံတွင် သင်နေထိုင်ခဲ့မှုကို ပြသသော ပတ်စ်ပို့(များ) — ပတ်စ်ပို့အဟောင်းများကိုလည်း ယူဆောင်လာပါ",
+  "docs_6": "☐ ဓာတ်ပုံ တစ်ပုံ: 3.0 × 2.4 cm, လွန်ခဲ့သော 6 months အတွင်း ရိုက်ကူးထားသော၊ ဦးထုပ် မပါ၊ နောက်ခံ မပါ",
+  "docs_8": "☐ သင့်လိုင်စင်တွင် သင် ပထမဆုံး ရရှိခဲ့သော ရက်စွဲ မပြပါက: ထုတ်ပေးသော အာဏာပိုင်ထံမှ မောင်းနှင်မှု မှတ်တမ်း",
+  "docs_5": "☐ နေထိုင်သူ ကတ် (သို့မဟုတ် My Number ကတ် / ဌာနတွင် ပြသသော အခြား ID)",
+  "docs_2": "☐ သင့်လိုင်စင်၏ ဂျပန်ဘာသာပြန်ချက် — သတ်မှတ်ထားသော အရင်းအမြစ်မှသာ: JAF, သင့်သံရုံး/ကောင်စစ်ဝန်ရုံး, သို့မဟုတ် အခြား သတ်မှတ်ထားသော အဖွဲ့အစည်း (ဖိလစ်ပိုင် လိုင်စင်များအတွက် ZIPLUS သည်လည်း တိုကျို၏ စာရင်းတွင် သတ်မှတ်ထားသည်)",
+  "docs_heading": "2. စာရွက်စာတမ်း စစ်ဆေးစာရင်း",
+  "docs_note": "မူရင်းများ ယူဆောင်လာပါ။ ဌာနများသည် သင့်နိုင်ငံပေါ် မူတည်၍ ထပ်ဆောင်း စာရွက်စာတမ်းများ တောင်းဆိုနိုင်သည် — မသွားမီ သင့်စီရင်စု၏ စာရင်းကို စစ်ဆေးပါ။",
+  "elig_2": "ထိုလိုင်စင်ကို ရရှိပြီးနောက်, သင်သည် ၎င်းကို ထုတ်ပေးသော နိုင်ငံတွင် စုစုပေါင်း 3 months သို့မဟုတ် ထို့ထက် ပို၍ နေထိုင်ခဲ့သည်။ သင်သည် ဤအရာကို ပတ်စ်ပို့ ဝင်ခွင့်/ထွက်ခွင့် တံဆိပ်များဖြင့် သို့မဟုတ် အလိုအလျောက် ဂိတ်ကို အသုံးပြုခဲ့ပါက ဝင်ခွင့်/ထွက်ခွင့် မှတ်တမ်းများဖြင့် သက်သေပြသည်။",
+  "elig_heading": "1. သင် လျှောက်ထားနိုင်ပါသလား? ဦးစွာ စစ်ဆေးပါ",
+  "elig_4": "အပြည်ပြည်ဆိုင်ရာ ယာဉ်မောင်းခွင့်ပြုမိန့် (IDP) တစ်ခုတည်းကို လဲလှယ်၍ မရပါ — သင်သည် လိုင်စင်ကိုယ်တိုင် လိုအပ်သည်။",
+  "elig_3": "သင်သည် ဂျပန်တွင် နေထိုင်ပြီး သင့်နေထိုင်မှု မှတ်တမ်းပါ စီရင်စု၏ လိုင်စင်ဌာနတွင် ကိုယ်တိုင် လျှောက်ထားသည်။ မည်သူမျှ သင့်ကိုယ်စား လျှောက်ထား၍ မရပါ။",
+  "elig_1": "သင့်နိုင်ငံခြား လိုင်စင်သည် သက်တမ်းရှိသည် (သက်တမ်း မကုန်သေးပါ)။",
+  "exempt_heading": "4. စမ်းသပ်မှု နှစ်ခုစလုံးကို ကျော်သွားသော နိုင်ငံများ",
+  "exempt_intro": "ဤ 29 countries and regions မှ လိုင်စင်များသည် အသိပညာနှင့် မောင်းနှင်မှု စစ်ဆေးမှုများကို ကျော်သွားသည် (စာရွက်စာတမ်း စစ်ဆေးမှုနှင့် စွမ်းရည် စမ်းသပ်မှုတို့မှာ ဆက်လက် သက်ရောက်သည်):",
+  "exempt_list": "အိုက်စလန်, အိုင်ယာလန်, ယူနိုက်တက်ကင်းဒမ်း, အီတလီ, ဩစတြေးလျ, ဩစတြီးယား, နယ်သာလန်, ကနေဒါ, တောင်ကိုရီးယား, ဂရိ, ဆွစ်ဇာလန်, ဆွီဒင်, စပိန်, ဆလိုဗေးနီးယား, ချက် သမ္မတနိုင်ငံ, ဒိန်းမတ်, ဂျာမနီ, နယူးဇီလန်, နော်ဝေ, ဟန်ဂေရီ, ဖင်လန်, ပြင်သစ်, ဘယ်လ်ဂျီယံ, ပိုလန်, ပေါ်တူဂီ, မိုနာကို, လူဇင်ဘတ်, ထိုင်ဝမ်, အမေရိကန် ပြည်ထောင်စု — Colorado, Hawaii, Maryland, Ohio, Oregon, Virginia နှင့် Washington သာ",
+  "fail_1": "3 months ကို သက်သေမပြနိုင်ခြင်း — ပတ်စ်ပို့ တံဆိပ်များ မရှိခြင်း (အလိုအလျောက် ဂိတ်များ) နှင့် ဝင်ခွင့်/ထွက်ခွင့် မှတ်တမ်းများ မရှိခြင်း။ မှတ်တမ်းများကို စောစော ရယူပါ။",
+  "fail_4": "မောင်းနှင်မှု စစ်ဆေးမှုမတိုင်မီ လိုင်စင် သက်တမ်းကုန်ခြင်း — စစ်ဆေးမှုကို ရက်သတ္တပတ် သို့မဟုတ် လပိုင်း နောက်မှ ကြိုတင်မှာယူနိုင်သည်; သက်တမ်း နီးကပ်နေပါက ဦးစွာ သက်တမ်းတိုးပါ။",
+  "fail_6": "မိခင်နိုင်ငံမှ မောင်းနှင်မှု အလေ့အထများ — မောင်းနှင်မှု စစ်ဆေးမှုသည် ဂျပန်ပုံစံ ဘေးကင်းရေး စစ်ဆေးမှုများ, လမ်းဆုံများနှင့် လူကူးမျဉ်းကြားများတွင် ရပ်တန့်မှုများနှင့် သင်တန်းလမ်းကြောင်း လုပ်ထုံးလုပ်နည်းတို့ကို အမှတ်ပေးသည်။ ဂျပန်နည်းလမ်းဖြင့် လေ့ကျင့်ပါ။",
+  "fail_heading": "6. အဖြစ်များသော ကျရှုံးမှု အချက်များ",
+  "fail_2": "Juminhyo တွင် လိုအပ်သော အချက်အလက်များ ပျောက်နေခြင်း — မြို့တော်ခန်းမအား လူမျိုး, နေထိုင်မှု အခြေအနေ, နေထိုင်ကာလနှင့် နေထိုင်သူ ကတ် နံပါတ်တို့ ထည့်သွင်းပေးရန် ပြောပါ။",
+  "fail_5": "45/50 အတွက် ပြင်ဆင်မှု မလုံလောက်ခြင်း — အသိပညာ စစ်ဆေးမှုအသစ်သည် ဂျပန် လိုင်စင်အသစ်နှင့် တူညီသော စံနှုန်းဖြစ်သည်။ အမှတ်အသားများကိုသာ မဟုတ်ဘဲ စည်းမျဉ်းများကို လေ့လာပါ။",
+  "fail_3": "မှားယွင်းသော ဘာသာပြန်ချက် — ကိုယ်တိုင်ပြုလုပ်ထားသော သို့မဟုတ် အသိအမှတ်မပြုထားသော ဘာသာပြန်ချက်ကို လက်မခံပါ။",
+  "fees_application": "လျှောက်လွှာ အခကြေးငွေ",
+  "fees_application_amount": "¥2,500",
+  "fees_heading": "5. အခကြေးငွေများ — တိုကျို ဥပမာ",
+  "fees_issuance": "လိုင်စင် ထုတ်ပေးခ",
+  "fees_issuance_amount": "¥2,350",
+  "fees_item": "အချက်",
+  "fees_note": "အခကြေးငွေနှင့် အသေးစိတ်အချက်အလက်များသည် စီရင်စုအလိုက် ကွဲပြားသည်။ သင့်ကိုယ်ပိုင် စီရင်စု၏ လိုင်စင်ဌာနနှင့် ပမာဏ, ကြိုတင်မှာယူမှု နည်းလမ်းနှင့် ဖွင့်ချိန်တို့ကို အမြဲ အတည်ပြုပါ။",
+  "fees_tokyo": "တိုကျို (သာမန် ကား)",
+  "fees_translation": "ဘာသာပြန်ချက် (JAF / အခြား)",
+  "fees_translation_note": "သီးခြား — မလျှောက်ထားမီ လက်ရှိ ဈေးနှုန်းကို စစ်ဆေးပါ",
+  "footer": "Japan Drive Sensei · Peakademy ၏ အစိတ်အပိုင်း — ဂျပန်တွင် သင်ယူခြင်း",
+  "hero_sub": "နိုင်ငံခြား ယာဉ်မောင်းလိုင်စင်ကို ဂျပန် လိုင်စင်အဖြစ် မည်သို့ လဲလှယ်ရမည်နည်း — အဆင့်ဆင့်, ရိုးရှင်းသော မြန်မာဘာသာဖြင့်။",
+  "h1": "Gaimen Kirikae 外免切替",
+  "kicker": "Japan Drive Sensei · Peakademy",
+  "philippines_note": "ဖိလစ်ပိုင်သည် ဤစာရင်းတွင် မပါဝင်ပါ။ ဖိလစ်ပိုင် လိုင်စင် ကိုင်ဆောင်သူများသည် အသိပညာ စစ်ဆေးမှုနှင့် မောင်းနှင်မှု စစ်ဆေးမှု နှစ်ခုစလုံးကို ဖြေဆိုရသည်။ ကျေးဇူးပြု၍ ပြင်ဆင်ပါ — Drive Sensei လေ့ကျင့်မှု စမ်းသပ်မှုများသည် အသိပညာ အပိုင်းအတွက် အထောက်အကူ ဖြစ်နိုင်သည်။",
+  "source_2": "JAF — ဂျပန် လိုင်စင်သို့ ပြောင်းလဲခြင်း",
+  "source_1": "အမျိုးသားရဲတပ်ဖွဲ့ အေဂျင်စီ — နိုင်ငံခြား ယာဉ်မောင်းလိုင်စင် ကိုင်ဆောင်သူများအတွက် (PDF)",
+  "source_3": "တိုကျို မက်ထရိုပိုလီတန် ရဲတပ်ဖွဲ့ — လိုအပ်သော စာရွက်စာတမ်းများ (PDF)",
+  "sources_heading": "အရင်းအမြစ်များ — တရားဝင် စာမျက်နှာများကို စစ်ဆေးပါ",
+  "step_1": "လျှောက်လွှာနှင့် စာရွက်စာတမ်း စစ်ဆေးခြင်း — ဝန်ထမ်းများသည် သင့်လိုင်စင်, ဘာသာပြန်ချက်နှင့် juminhyo ကို စစ်ဆေးပြီး သင့်ပတ်စ်ပို့မှ ထုတ်ပေးသော နိုင်ငံတွင် သင့်ရက်များကို ရေတွက်သည်။",
+  "step_2": "စွမ်းရည် စမ်းသပ်မှု — အဓိကအားဖြင့် မျက်စိအမြင်။ တိုကျိုတွင် သာမန် ကားအတွက်: မျက်လုံး နှစ်လုံးစလုံးဖြင့် 0.7 သို့မဟုတ် ပိုကောင်းရမည်, မျက်လုံး တစ်လုံးစီတွင် 0.3 သို့မဟုတ် ပိုကောင်းရမည် (မျက်မှန်/မျက်ကပ်မှန် ခွင့်ပြုသည်)။",
+  "step_3": "အသိပညာ စစ်ဆေးမှု — သင့်နိုင်ငံသည် ကင်းလွတ်ခွင့် မရပါက: 50 questions, အောင်မြင်ရန် 45 လိုအပ်သည်။ တိုကျိုသည် ၎င်းကို အင်္ဂလိပ်နှင့် တဂါးလော့ အပါအဝင် ဘာသာစကား 20 မျိုးဖြင့် ပေးသည်။",
+  "step_4": "မောင်းနှင်မှု စစ်ဆေးမှု — ကင်းလွတ်ခွင့် မရပါက: ဌာန၏ သင်တန်းလမ်းကြောင်းတွင် မောင်းနှင်ခြင်း, များသောအားဖြင့် သီးခြားနေ့တွင် ကြိုတင်မှာယူသည်။ ထိုနေ့တွင် သင့်နိုင်ငံခြား လိုင်စင်သည် သက်တမ်း ရှိနေရမည်။",
+  "step_5": "လိုင်စင် ထုတ်ပေးခြင်း — ထုတ်ပေးခ ပေးဆောင်ပြီး သင့်ဂျပန် လိုင်စင်ကို ရယူပါ။",
+  "steps_heading": "3. လိုင်စင်ဌာနတွင် ဘာဖြစ်သနည်း",
+  "title": "Gaimen Kirikae — သင့်နိုင်ငံခြား လိုင်စင်ကို လဲလှယ်ပါ | Japan Drive Sensei"
+ },
+ "si": {
+  "alert_3": "රිය පැදවීමේ පරීක්ෂණය පෙරට වඩා දැඩි වී ඇත.",
+  "alert_heading": "⚠ විශාල වෙනසක් — 1 October 2025",
+  "alert_intro": "නීති දැඩි වී ඇත. කරුණාකර පළමුව මෙය කියවන්න:",
+  "alert_1": "පදිංචි වාර්තාව (juminhyo) දැන් අවශ්‍ය වේ. සංචාරකයින්ට සහ කෙටි කාලීන අමුත්තන්ට තවදුරටත් බලපත්‍රයක් පරිවර්තනය කළ නොහැක.",
+  "alert_2": "දැනුම පරීක්ෂණය: 50 questions, ඔබට 45 correct (90%) අවශ්‍ය වේ — එය පෙර 10 questions වූ අතර, සමත් වීමට 7 ක් අවශ්‍ය විය.",
+  "alert_source": "මූලාශ්‍රය: October 2025 නීති වෙනස පිළිබඳ ජාතික පොලිස් ඒජන්සියේ (NPA) සහ ටෝකියෝ නාගරික පොලීසියේ මාර්ගෝපදේශය.",
+  "checked_note": "මාර්ගෝපදේශය ඉහත මූලාශ්‍රවලට එරෙහිව 3 Dec 2026 දින පරීක්ෂා කරන ලදී. නීති වෙනස් විය හැක — ඔබේ ප්‍රාන්තයේ බලපත්‍ර මධ්‍යස්ථානය අවසාන තීරණයයි.",
+  "docs_7": "☐ ගාස්තු (පහත බලන්න — ඒවා ප්‍රාන්තය අනුව වෙනස් වේ)",
+  "docs_4": "☐ විදේශීය පදිංචිකරුවන්ගේ තොරතුරු පෙන්වන පදිංචි වාර්තාවේ (juminhyo) පිටපත: ජාතිකත්වය, පදිංචියේ තත්ත්වය, රැඳී සිටින කාලය, සහ පදිංචි කාඩ්පත් අංකය — එම තොරතුරු පෙන්වන ලෙස නගර ශාලාවෙන් ඉල්ලන්න",
+  "docs_1": "☐ විදේශීය රියදුරු බලපත්‍රය (මුල් පිටපත)",
+  "docs_3": "☐ නිකුත් කරන රටේ ඔබ රැඳී සිටි බව පෙන්වන ගමන් බලපත්‍රය(ය) — පැරණි ගමන් බලපත්‍ර ද රැගෙන එන්න",
+  "docs_6": "☐ එක් ඡායාරූපයක්: 3.0 × 2.4 cm, පසුගිය 6 months ඇතුළත ගත්, තොප්පියක් නැතිව, පසුබිමක් නැතිව",
+  "docs_8": "☐ ඔබේ බලපත්‍රයේ ඔබ එය මුලින්ම ලබාගත් දිනය නොපෙන්වයි නම්: නිකුත් කරන අධිකාරියෙන් රිය පැදවීමේ වාර්තාවක්",
+  "docs_5": "☐ පදිංචි කාඩ්පත (හෝ My Number කාඩ්පත / මධ්‍යස්ථානයේ පෙන්වන වෙනත් හැඳුනුම්පතක්)",
+  "docs_2": "☐ ඔබේ බලපත්‍රයේ ජපන් පරිවර්තනය — නම් කරන ලද මූලාශ්‍රයකින් පමණි: JAF, ඔබේ තානාපති කාර්යාලය/කොන්සල් කාර්යාලය, හෝ වෙනත් නම් කරන ලද සංවිධානයක් (පිලිපීන බලපත්‍ර සඳහා, ටෝකියෝවේ ලැයිස්තුවේ ZIPLUS ද නම් කර ඇත)",
+  "docs_heading": "2. ලේඛන පරීක්ෂා ලැයිස්තුව",
+  "docs_note": "මුල් පිටපත් රැගෙන එන්න. මධ්‍යස්ථාන ඔබේ රට අනුව අමතර ලේඛන ඉල්ලා සිටිය හැක — යාමට පෙර ඔබේ ප්‍රාන්තයේ ලැයිස්තුව පරීක්ෂා කරන්න.",
+  "elig_2": "එම බලපත්‍රය ලබාගත් පසු, ඔබ එය නිකුත් කළ රටේ මුළු 3 months හෝ ඊට වැඩි කාලයක් රැඳී සිටියා. ඔබ මෙය ගමන් බලපත්‍ර ඇතුළුවීමේ/පිටත්වීමේ මුද්‍රා මගින්, හෝ ඔබ ස්වයංක්‍රීය දොරටුවක් භාවිතා කළේ නම් ඇතුළුවීමේ/පිටත්වීමේ වාර්තා මගින් ඔප්පු කරයි.",
+  "elig_heading": "1. ඔබට අයදුම් කළ හැකිද? පළමුව පරීක්ෂා කරන්න",
+  "elig_4": "ජාත්‍යන්තර රියදුරු බලපත්‍රයක් (IDP) පමණක් පරිවර්තනය කළ නොහැක — ඔබට බලපත්‍රයම අවශ්‍ය වේ.",
+  "elig_3": "ඔබ ජපානයේ ජීවත් වන අතර ඔබේ පදිංචි වාර්තාවේ ඇති ප්‍රාන්තයේ බලපත්‍ර මධ්‍යස්ථානයට පුද්ගලිකවම අයදුම් කරයි. කිසිවෙකුට ඔබ වෙනුවෙන් අයදුම් කළ නොහැක.",
+  "elig_1": "ඔබේ විදේශීය බලපත්‍රය වලංගුයි (කල් ඉකුත් වී නැත).",
+  "exempt_heading": "4. පරීක්ෂණ දෙකම මග හරින රටවල්",
+  "exempt_intro": "මෙම 29 countries and regions වල බලපත්‍ර දැනුම සහ රිය පැදවීමේ පරීක්ෂණ මග හරියි (ලේඛන පරීක්ෂාව සහ යෝග්‍යතා පරීක්ෂණය තවමත් අදාළ වේ):",
+  "exempt_list": "අයිස්ලන්තය, අයර්ලන්තය, එක්සත් රාජධානිය, ඉතාලිය, ඕස්ට්‍රේලියාව, ඔස්ට්‍රියාව, නෙදර්ලන්තය, කැනඩාව, දකුණු කොරියාව, ග්‍රීසිය, ස්විට්සර්ලන්තය, ස්වීඩනය, ස්පාඤ්ඤය, ස්ලොවේනියාව, චෙක් ජනරජය, ඩෙන්මාර්කය, ජර්මනිය, නවසීලන්තය, නෝර්වේ, හංගේරියාව, ෆින්ලන්තය, ප්‍රංශය, බෙල්ජියම, පෝලන්තය, පෘතුගාලය, මොනාකෝ, ලක්සම්බර්ග්, තායිවානය, ඇමරිකා එක්සත් ජනපදය — Colorado, Hawaii, Maryland, Ohio, Oregon, Virginia සහ Washington පමණි",
+  "fail_1": "3 months ඔප්පු කළ නොහැකි වීම — ගමන් බලපත්‍ර මුද්‍රා නැත (ස්වයංක්‍රීය දොරටු) සහ ඇතුළුවීමේ/පිටත්වීමේ වාර්තා නැත. වාර්තා කලින්ම ලබාගන්න.",
+  "fail_4": "රිය පැදවීමේ පරීක්ෂණයට පෙර බලපත්‍රය කල් ඉකුත් වීම — පරීක්ෂණය සති හෝ මාස ගණනකට පසුව වෙන් කළ හැක; කල් ඉකුත් වීම ළඟ නම් පළමුව අලුත් කරන්න.",
+  "fail_6": "නිවසේ රිය පැදවීමේ පුරුදු — රිය පැදවීමේ පරීක්ෂණය ජපන් විලාසිතාවේ ආරක්ෂක පරීක්ෂණ, මංසන්ධිවල සහ පදික මාරුවීම්වල නැවැත්වීම්, සහ පාඨමාලා ක්‍රියා පටිපාටිය ඇගයීමට ලක් කරයි. ජපන් ක්‍රමයට පුහුණු වන්න.",
+  "fail_heading": "6. පොදු අසාර්ථක වීමේ කරුණු",
+  "fail_2": "Juminhyo හි අවශ්‍ය තොරතුරු අඩු වීම — ජාතිකත්වය, පදිංචියේ තත්ත්වය, රැඳී සිටින කාලය, සහ පදිංචි කාඩ්පත් අංකය ඇතුළත් කරන ලෙස නගර ශාලාවට කියන්න.",
+  "fail_5": "45/50 සඳහා අඩුවෙන් සූදානම් වීම — නව දැනුම පරීක්ෂණය නව ජපන් බලපත්‍රයකට සමාන ප්‍රමිතියේ ඇත. සංඥා පමණක් නොව, නීති අධ්‍යයනය කරන්න.",
+  "fail_3": "වැරදි පරිවර්තනය — ස්වයං-සාදන ලද හෝ සහතික නොකළ පරිවර්තනයක් පිළිගනු නොලැබේ.",
+  "fees_application": "අයදුම්පත් ගාස්තුව",
+  "fees_application_amount": "¥2,500",
+  "fees_heading": "5. ගාස්තු — ටෝකියෝ උදාහරණය",
+  "fees_issuance": "බලපත්‍ර නිකුත් කිරීමේ ගාස්තුව",
+  "fees_issuance_amount": "¥2,350",
+  "fees_item": "අයිතමය",
+  "fees_note": "ගාස්තු සහ විස්තර ප්‍රාන්තය අනුව වෙනස් වේ. සෑම විටම ඔබේම ප්‍රාන්තයේ බලපත්‍ර මධ්‍යස්ථානය සමඟ මුදල, වෙන් කිරීමේ ක්‍රමය, සහ විවෘත වේලාවන් තහවුරු කරන්න.",
+  "fees_tokyo": "ටෝකියෝ (සාමාන්‍ය මෝටර් රථය)",
+  "fees_translation": "පරිවර්තනය (JAF / වෙනත්)",
+  "fees_translation_note": "වෙනම — ඔබ අයදුම් කිරීමට පෙර වත්මන් මිල පරීක්ෂා කරන්න",
+  "footer": "Japan Drive Sensei · Peakademy හි කොටසක් — ජපානයේ ඉගෙනීම",
+  "hero_sub": "විදේශීය රියදුරු බලපත්‍රයක් ජපන් බලපත්‍රයක් බවට පරිවර්තනය කරන ආකාරය — පියවරෙන් පියවර, සරල සිංහලෙන්.",
+  "h1": "Gaimen Kirikae 外免切替",
+  "kicker": "Japan Drive Sensei · Peakademy",
+  "philippines_note": "පිලිපීනය මෙම ලැයිස්තුවේ නැත. පිලිපීන බලපත්‍ර හිමියන් දැනුම පරීක්ෂණය සහ රිය පැදවීමේ පරීක්ෂණය යන දෙකම සිදු කරයි. කරුණාකර සූදානම් වන්න — Drive Sensei පුහුණු පරීක්ෂණ දැනුම කොටස සඳහා උපකාරී විය හැක.",
+  "source_2": "JAF — ජපන් බලපත්‍රයකට මාරු වීම",
+  "source_1": "ජාතික පොලිස් ඒජන්සිය — විදේශීය රියදුරු බලපත්‍ර හිමියන් සඳහා (PDF)",
+  "source_3": "ටෝකියෝ නාගරික පොලීසිය — අවශ්‍ය ලේඛන (PDF)",
+  "sources_heading": "මූලාශ්‍ර — නිල පිටු පරීක්ෂා කරන්න",
+  "step_1": "අයදුම්පත සහ ලේඛන පරීක්ෂාව — කාර්ය මණ්ඩලය ඔබේ බලපත්‍රය, පරිවර්තනය, juminhyo පරීක්ෂා කර, ඔබේ ගමන් බලපත්‍රයෙන් නිකුත් කරන රටේ ඔබේ දින ගණන් ගණනය කරයි.",
+  "step_2": "යෝග්‍යතා පරීක්ෂණය — ප්‍රධාන වශයෙන් ඇස් පෙනීම. ටෝකියෝවේ සාමාන්‍ය මෝටර් රථයක් සඳහා: ඇස් දෙකෙන්ම 0.7 හෝ ඊට වඩා හොඳ, එක් එක් ඇසේ 0.3 හෝ ඊට වඩා හොඳ (කණ්ණාඩි/ඇස් කාච අවසර ඇත).",
+  "step_3": "දැනුම පරීක්ෂණය — ඔබේ රට නිදහස් කර නැත්නම්: 50 questions, සමත් වීමට 45 ක්. ටෝකියෝ එය ඉංග්‍රීසි සහ ටගාලොග් ඇතුළුව භාෂා 20 කින් ලබා දෙයි.",
+  "step_4": "රිය පැදවීමේ පරීක්ෂණය — නිදහස් කර නැත්නම්: මධ්‍යස්ථානයේ පාඨමාලාවේ රිය පැදවීමක්, සාමාන්‍යයෙන් වෙනම දිනයක වෙන් කරනු ලැබේ. එදින ඔබේ විදේශීය බලපත්‍රය තවමත් වලංගු විය යුතුය.",
+  "step_5": "බලපත්‍රය නිකුත් කරන ලදී — නිකුත් කිරීමේ ගාස්තුව ගෙවා ඔබේ ජපන් බලපත්‍රය ලබාගන්න.",
+  "steps_heading": "3. බලපත්‍ර මධ්‍යස්ථානයේ සිදුවන්නේ කුමක්ද",
+  "title": "Gaimen Kirikae — ඔබේ විදේශීය බලපත්‍රය පරිවර්තනය කරන්න | Japan Drive Sensei"
+ },
+ "zh-tw": {
+  "alert_3": "駕駛測驗比以前更嚴格。",
+  "alert_heading": "⚠ 重大變更 — 1 October 2025",
+  "alert_intro": "規定變得更嚴格。請先閱讀以下內容：",
+  "alert_1": "現在必須提出住民票（juminhyo）。觀光客和短期訪客不能再換發駕照。",
+  "alert_2": "知識確認：50 questions，需要答對 45 correct（90%）— 以前是 10 questions，答對 7 題即可通過。",
+  "alert_source": "來源：警察廳（NPA）與警視廳關於 October 2025 規定變更的指引。",
+  "checked_note": "本指南已於 3 Dec 2026 依上述來源查核。規定可能變更 — 您所在都道府縣的駕照中心為最終依據。",
+  "docs_7": "☐ 費用（見下方 — 各都道府縣不同）",
+  "docs_4": "☐ 記載外國居民事項的住民票（juminhyo）副本：國籍、在留資格、在留期間和在留卡號碼 — 請向市公所申請記載這些事項的版本",
+  "docs_1": "☐ 外國駕駛執照（正本）",
+  "docs_3": "☐ 顯示您在發照國家停留紀錄的護照 — 也請攜帶舊護照",
+  "docs_6": "☐ 照片一張：3.0 × 2.4 cm，最近 6 months 內拍攝，不戴帽子，無背景",
+  "docs_8": "☐ 如果您的駕照上沒有顯示您最初取得駕照的日期：發照機關核發的駕駛紀錄",
+  "docs_5": "☐ 在留卡（或 My Number 卡 / 在中心出示的其他身分證件）",
+  "docs_2": "☐ 您駕照的日文翻譯 — 僅限指定機構：JAF、您國家的大使館/領事館，或其他指定機構（菲律賓駕照方面，ZIPLUS 也列在東京的指定名單中）",
+  "docs_heading": "2. 文件清單",
+  "docs_note": "請攜帶正本。各中心可能依您的國家要求額外文件 — 前往之前請確認您所在都道府縣的清單。",
+  "elig_2": "在您取得該駕照後，您在發照國家累計停留了 3 months 或更久。您可以用護照上的出入境章證明，或如果您使用自動通關閘門，則用出入境紀錄證明。",
+  "elig_heading": "1. 您能申請嗎？先確認",
+  "elig_4": "僅持國際駕駛執照（IDP）不能換發 — 您需要駕照本身。",
+  "elig_3": "您居住在日本，並親自到您住民票上都道府縣的駕照中心申請。任何人都不能代您申請。",
+  "elig_1": "您的外國駕照有效（未過期）。",
+  "exempt_heading": "4. 免除兩項測驗的國家",
+  "exempt_intro": "以下 29 countries and regions 的駕照可免除知識確認和駕駛測驗（文件審查和適性測驗仍適用）：",
+  "exempt_list": "冰島、愛爾蘭、英國、義大利、澳洲、奧地利、荷蘭、加拿大、南韓、希臘、瑞士、瑞典、西班牙、斯洛維尼亞、捷克共和國、丹麥、德國、紐西蘭、挪威、匈牙利、芬蘭、法國、比利時、波蘭、葡萄牙、摩納哥、盧森堡、臺灣、美國 — 僅限 Colorado、Hawaii、Maryland、Ohio、Oregon、Virginia 和 Washington",
+  "fail_1": "無法證明 3 months — 護照上沒有章（自動通關閘門）且沒有出入境紀錄。請提早取得紀錄。",
+  "fail_4": "駕照在駕駛測驗前過期 — 測驗可能預約在數週或數月後；如果快到期，請先換發。",
+  "fail_6": "家鄉的駕駛習慣 — 駕駛測驗會評分日式安全確認、在路口和行人穿越道停車，以及考場程序。請以日本的方式練習。",
+  "fail_heading": "6. 常見失敗原因",
+  "fail_2": "Juminhyo 缺少必要事項 — 請市公所記載國籍、在留資格、在留期間和在留卡號碼。",
+  "fail_5": "對 45/50 準備不足 — 新的知識確認與新日本駕照的標準相同。請學習規則，不只是標誌。",
+  "fail_3": "翻譯錯誤 — 自行翻譯或未經認證的翻譯不被接受。",
+  "fees_application": "申請費",
+  "fees_application_amount": "¥2,500",
+  "fees_heading": "5. 費用 — 東京範例",
+  "fees_issuance": "駕照核發費",
+  "fees_issuance_amount": "¥2,350",
+  "fees_item": "項目",
+  "fees_note": "費用和詳情因都道府縣而異。請務必向您所在都道府縣的駕照中心確認金額、預約方式和受理時間。",
+  "fees_tokyo": "東京（普通汽車）",
+  "fees_translation": "翻譯（JAF / 其他）",
+  "fees_translation_note": "另計 — 申請前請確認目前價格",
+  "footer": "Japan Drive Sensei · Peakademy 旗下 — 在日本學習",
+  "hero_sub": "如何將外國駕駛執照換發為日本駕照 — 一步一步，用簡單的中文說明。",
+  "h1": "Gaimen Kirikae 外免切替",
+  "kicker": "Japan Drive Sensei · Peakademy",
+  "philippines_note": "菲律賓不在此名單上。菲律賓駕照持有人需參加知識確認和駕駛測驗。請做好準備 — Drive Sensei 的練習測驗可幫助知識部分。",
+  "source_2": "JAF — 換發為日本駕照",
+  "source_1": "警察廳 — 致外國駕駛執照持有人（PDF）",
+  "source_3": "警視廳 — 所需文件（PDF）",
+  "sources_heading": "來源 — 請查看官方頁面",
+  "step_1": "申請與文件審查 — 工作人員會檢查您的駕照、翻譯和 juminhyo，並從您的護照計算您在發照國家的天數。",
+  "step_2": "適性測驗 — 主要是視力。東京普通汽車：雙眼 0.7 或更好，每隻眼睛 0.3 或更好（可戴眼鏡/隱形眼鏡）。",
+  "step_3": "知識確認 — 如果您的國家未獲免除：50 questions，需要 45 題通過。東京提供包括英語和他加祿語在內的 20 種語言。",
+  "step_4": "駕駛測驗 — 如果未獲免除：在中心的考場駕駛，通常預約在另一天。您的外國駕照在當天必須仍然有效。",
+  "step_5": "核發駕照 — 繳納核發費並領取您的日本駕照。",
+  "steps_heading": "3. 在駕照中心會發生什麼",
+  "title": "Gaimen Kirikae — 換發您的外國駕照 | Japan Drive Sensei"
+ },
+ "en": {
+  "title": "Gaimen Kirikae — Convert Your Foreign Licence | Japan Drive Sensei",
+  "kicker": "Japan Drive Sensei · Peakademy",
+  "h1": "Gaimen Kirikae 外免切替",
+  "hero_sub": "How to convert a foreign driving licence to a Japanese licence — step by step, in plain English.",
+  "alert_heading": "⚠ Big change — 1 October 2025",
+  "alert_intro": "The rules got stricter. Please read this first:",
+  "alert_1": "Residence record (juminhyo) is now required. Tourists and short-term visitors can no longer convert a licence.",
+  "alert_2": "Knowledge check: 50 questions, you need 45 correct (90%) — it used to be 10 questions, 7 to pass.",
+  "alert_3": "The driving check is stricter than before.",
+  "alert_source": "Source: National Police Agency (NPA) and Tokyo Metropolitan Police guidance on the October 2025 rule change.",
+  "elig_heading": "1. Can you apply? Check first",
+  "elig_1": "Your foreign licence is valid (not expired).",
+  "elig_2": "After you got that licence, you stayed in the country that issued it for 3 months or more in total. You prove this with passport entry/exit stamps, or entry/exit records if you used an automated gate.",
+  "elig_3": "You live in Japan and apply in person at the licence centre of the prefecture on your residence record. No one can apply for you.",
+  "elig_4": "An International Driving Permit (IDP) alone cannot be converted — you need the licence itself.",
+  "docs_heading": "2. Document checklist",
+  "docs_1": "☐ Foreign driving licence (original)",
+  "docs_2": "☐ Japanese translation of your licence — from a designated source only: JAF, your embassy/consulate, or another designated organisation (for Philippine licences, ZIPLUS is also designated in Tokyo's list)",
+  "docs_3": "☐ Passport(s) showing your stays in the issuing country — bring old passports too",
+  "docs_4": "☐ Residence record (juminhyo) copy showing the foreign-resident items: nationality, status of residence, period of stay, and residence card number — ask city hall for it with those items shown",
+  "docs_5": "☐ Residence card (or My Number card / other ID shown at the centre)",
+  "docs_6": "☐ One photo: 3.0 × 2.4 cm, taken within the last 6 months, no hat, no background",
+  "docs_7": "☐ Fees (see below — they vary by prefecture)",
+  "docs_8": "☐ If your licence does not show the date you first got it: a driving record from the issuing authority",
+  "docs_note": "Bring originals. Centres may ask for extra documents depending on your country — check your prefecture's list before you go.",
+  "steps_heading": "3. What happens at the licence centre",
+  "step_1": "Application & document check — staff check your licence, translation, juminhyo, and count your days in the issuing country from your passport.",
+  "step_2": "Aptitude test — mainly eyesight. For an ordinary car in Tokyo: 0.7 or better with both eyes, 0.3 or better in each eye (glasses/contacts allowed).",
+  "step_3": "Knowledge check — if your country is not exempt: 50 questions, 45 to pass. Tokyo offers it in 20 languages, including English and Tagalog.",
+  "step_4": "Driving check — if not exempt: a drive on the centre's course, usually booked on a separate day. Your foreign licence must still be valid on that day.",
+  "step_5": "Licence issued — pay the issuance fee and receive your Japanese licence.",
+  "exempt_heading": "4. Countries that skip both tests",
+  "exempt_intro": "Licences from these 29 countries and regions skip the knowledge and driving checks (document check and aptitude test still apply):",
+  "exempt_list": "Iceland, Ireland, United Kingdom, Italy, Australia, Austria, Netherlands, Canada, South Korea, Greece, Switzerland, Sweden, Spain, Slovenia, Czech Republic, Denmark, Germany, New Zealand, Norway, Hungary, Finland, France, Belgium, Poland, Portugal, Monaco, Luxembourg, Taiwan, USA — only Colorado, Hawaii, Maryland, Ohio, Oregon, Virginia & Washington",
+  "philippines_note": "Philippines is NOT on this list. Philippine licence holders take both the knowledge check and the driving check. Please prepare — Drive Sensei practice tests can help with the knowledge part.",
+  "fees_heading": "5. Fees — Tokyo example",
+  "fees_item": "Item",
+  "fees_tokyo": "Tokyo (ordinary car)",
+  "fees_application": "Application fee",
+  "fees_application_amount": "¥2,500",
+  "fees_issuance": "Licence issuance fee",
+  "fees_issuance_amount": "¥2,350",
+  "fees_translation": "Translation (JAF / other)",
+  "fees_translation_note": "Separate — check the current price before you apply",
+  "fees_note": "Fees and details vary by prefecture. Always confirm the amount, booking method, and opening hours with your own prefecture's licence centre.",
+  "fail_heading": "6. Common failure points",
+  "fail_1": "Can't prove the 3 months — no passport stamps (automated gates) and no entry/exit records. Get the records early.",
+  "fail_2": "Juminhyo missing the required items — ask city hall to include nationality, status of residence, period of stay, and residence card number.",
+  "fail_3": "Wrong translation — a self-made or uncertified translation is not accepted.",
+  "fail_4": "Licence expires before the driving check — the check can be booked weeks or months later; renew first if expiry is near.",
+  "fail_5": "Under-preparing for 45/50 — the new knowledge check is at the same standard as a new Japanese licence. Study the rules, not just signs.",
+  "fail_6": "Driving habits from home — the driving check scores Japanese-style safety checks, stops at crossings and pedestrian crossings, and course procedure. Practice the Japanese way.",
+  "sources_heading": "Sources — check the official pages",
+  "source_1": "National Police Agency — For Holders of Foreign Driver's Licenses (PDF)",
+  "source_2": "JAF — Transferring to a Japanese License",
+  "source_3": "Tokyo Metropolitan Police — Required Documents (PDF)",
+  "checked_note": "Guide checked 3 Dec 2026 against the sources above. Rules can change — your prefecture's licence centre is the final word.",
+  "footer": "Japan Drive Sensei · Part of Peakademy — Learning in Japan"
+ }
+};
+const NAMES={en:"English",ja:"日本語","zh-cn":"中文 (简体)","zh-tw":"中文 (繁體)",vi:"Tiếng Việt",ko:"한국어",tl:"Tagalog",ne:"नेपाली",id:"Bahasa Indonesia",pt:"Português",my:"မြန်မာ",si:"සිංහල"};
+const bar=document.getElementById("langbar");
+function setLang(l){localStorage.setItem("gaimen-lang",l);document.documentElement.lang=l;
+ document.querySelectorAll("[data-i18n]").forEach(e=>{const k=e.getAttribute("data-i18n");if(T[l]&&T[l][k])e.textContent=T[l][k]});
+ document.querySelectorAll("#langbar button").forEach(b=>b.classList.toggle("on",b.dataset.l===l))}
+Object.keys(NAMES).forEach(l=>{const b=document.createElement("button");b.textContent=NAMES[l];b.dataset.l=l;b.onclick=()=>setLang(l);bar.appendChild(b)});
+setLang(localStorage.getItem("gaimen-lang")||"en");
+</script><footer class="site-footer">
+      <div class="footer-inner">
+
+        <div class="footer-top">
+          <!-- Emblem artwork transplanted verbatim from the peakademy-hub-badge-design-sample artifact. -->
+          <svg class="footer-emblem" viewBox="0 0 220 104" aria-hidden="true">
+            <circle cx="142" cy="34" r="9" fill="#d2401e"/>
+            <path d="M56 80 C80 50 96 32 110 21 C124 32 140 50 164 80 C134 73 86 73 56 80 Z" fill="url(#fujiGold)"/>
+            <path d="M88 44 C97 34 104 27 110 21 C116 27 123 34 132 44 L124 39 L118 47 L112 39 L107 47 L101 38 L95 46 L90 39 Z" fill="#fdf6df"/>
+            <g id="fwreathL">
+              <path d="M62 82 C52 64 53 42 68 27" fill="none" stroke="#c9a24b" stroke-width="2"/>
+              <g fill="#cfa64f">
+                <use href="#lf" transform="translate(61 74) rotate(-125) scale(.8)"/>
+                <use href="#lf" transform="translate(56 58) rotate(-105) scale(.8)"/>
+                <use href="#lf" transform="translate(57 43) rotate(-85) scale(.75)"/>
+                <use href="#lf" transform="translate(64 31) rotate(-62) scale(.7)"/>
+              </g>
+              <path d="M113 97 C97 100 82 96 71 86" fill="none" stroke="#c9a24b" stroke-width="2"/>
+              <g fill="#cfa64f">
+                <use href="#lf" transform="translate(98 98) rotate(185) scale(.7)"/>
+                <use href="#lf" transform="translate(83 94) rotate(205) scale(.65)"/>
+              </g>
+            </g>
+            <use href="#fwreathL" transform="translate(220 0) scale(-1 1)"/>
+          </svg>
+          <p class="f-brand">Peakademy</p>
+          <p class="f-tagline">Free learning for life in Japan</p>
+        </div>
+
+        <div class="footer-cols">
+
+          <div class="f-col">
+            <h3>Peakademy</h3>
+            <p>Peakademy is a free learning hub for people living in Japan. This site is the Gaimen Kirikae guide — a free step-by-step guide to converting a foreign driving licence to a Japanese one, in 12 languages. Peakademy also offers Japan Drive Sensei (free driving practice tests) and Nihongo Buddy (free Japanese lessons).</p>
+          </div>
+
+          <div class="f-col">
+            <h3>Quick links</h3>
+            <ul>
+              <li><a href="https://peakademy.com">Home — peakademy.com</a></li>
+ <li><a href="https://gaimenkirikae.peakademy.com">Gaimen Kirikae Guide — gaimenkirikae.peakademy.com</a></li>
+              <li><a href="https://drive.peakademy.com">Japan Drive Sensei — drive.peakademy.com</a></li>
+              <li><a href="https://nihongo.peakademy.com">Nihongo Buddy — nihongo.peakademy.com</a></li>
+            </ul>
+          </div>
+
+          <div class="f-col">
+            <h3>About Us</h3>
+            <p>Peakademy was built by a foreign resident of Japan who learned these things the hard way — preparing for the Japanese driving test and learning everyday Japanese. Everything here is free, made to help newcomers live in Japan more easily.</p>
+          </div>
+
+          <div class="f-col">
+            <h3>Contact Us</h3>
+            <p>Email: <a href="mailto:peakademy.jp@gmail.com">peakademy.jp@gmail.com</a></p>
+            <p>Message us on Facebook:</p>
+            <ul>
+              <li><a class="fb-link" href="#" data-fb="1000|5826|6212|805" rel="noopener">Peakademy</a></li>
+              <li><a class="fb-link" href="#" data-fb="6159|6792|2207|94" rel="noopener">Japan Drive Sensei</a></li>
+              <li><a class="fb-link" href="#" data-fb="6159|7047|5997|32" rel="noopener">Nihongo Buddy</a></li>
+            </ul>
+            <p class="note">We read every message. Replies may take a few days.</p>
+          </div>
+
+          <div class="f-col faq">
+            <h3>Frequently Asked Questions</h3>
+            <details>
+              <summary>Is Peakademy free?</summary>
+              <p>Yes. The lessons and practice tests are free, and no account is needed.</p>
+            </details>
+            <details>
+              <summary>Are the Japan Drive Sensei questions the real exam questions?</summary>
+              <p>No. They are original practice questions based on Japanese driving rules, made for studying. The real exam is given at your licence centre.</p>
+            </details>
+            <details>
+              <summary>What languages are the driving tests in?</summary>
+              <p>English, Japanese, Portuguese and Tagalog.</p>
+            </details>
+            <details>
+              <summary>Is Peakademy an official government website?</summary>
+              <p>No. Peakademy is an independent learning site, not connected to any government office or driving school.</p>
+            </details>
+            <details>
+              <summary>How can I contact you?</summary>
+              <p>By email at <a href="mailto:peakademy.jp@gmail.com">peakademy.jp@gmail.com</a>, or by message on our Facebook Pages.</p>
+            </details>
+          </div>
+
+          <div class="f-col">
+            <h3>Privacy</h3>
+            <p>These sites are free and need no account. We do not sell personal information. This site uses Google AdSense: Google and other third-party vendors use cookies to serve ads based on your prior visits to this and other websites. You can opt out of personalised advertising in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google's Ads Settings</a> or at <a href="https://aboutads.info" target="_blank" rel="noopener">aboutads.info</a>. Questions about privacy: <a href="mailto:peakademy.jp@gmail.com">peakademy.jp@gmail.com</a></p>
+          </div>
+
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 Peakademy. All rights reserved.</p>
+        </div>
+
+      </div>
+    </footer><script>(function(){var fbBase=["https://www.face","book.com/profile.php?id="].join("");var links=document.querySelectorAll(".fb-link");for(var i=0;i<links.length;i++){var id=links[i].getAttribute("data-fb").split("|").join("");links[i].setAttribute("href",fbBase+id);}})();</script></body></html>
